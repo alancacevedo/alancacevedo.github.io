@@ -17,7 +17,7 @@ const PROJECTS = [
   {title: 'Photographs', kind: 'Zine', date: 'December 2026', text: 'A selection of photographs, printed.'},
   {title: 'Dreams', kind: 'Zine', date: 'December 2026', text: "A selection of this year's dreams, written down."}
 ];
-const NAV = [['library', 'Reading Room'], ['projects', 'Projects'], ['about', 'About'], ['contact', 'Contact']];
+const NAV = [['projects', 'Projects'], ['about', 'About'], ['contact', 'Contact'], ['library', 'Reading Room']];
 /* The chapters of the formation, in order. A chapter with no entries yet still shows, in gray.
    Tag an entry with one of these in the "chapter" column of library.csv. */
 const FORMATION = ['Texas A&M', 'Barcelona', 'Los Angeles', 'Princeton', 'Tokyo', 'Milan', 'New York'];
@@ -40,8 +40,8 @@ const ROOMS = {
 
 /* =====================================================================
    ROUTING
-   own domain:  /library  /library/water  /library/names/peter-eisenman  /library/places/tokyo  /0.005
-   preview:     #library  #library-water  #library-names-peter-eisenman  #library-places-tokyo  #0-005
+   own domain:  /library  /library/terms/water  /library/names/peter-eisenman  /library/places/tokyo  /0.005
+   preview:     #library  #library-terms-water  #library-names-peter-eisenman  #library-places-tokyo  #0-005
    ===================================================================== */
 const PATH = document.documentElement.dataset.routing === 'path';
 const app = document.getElementById('app');
@@ -122,17 +122,17 @@ function pRoom(room, ixKey, key, entry) {
   const sortKey = ix.key === 'names' ? k => k.split(' ').slice(-1)[0] + ' ' + k : k => k;
   const keys = ix.order ? [...ix.order, ...[...map.keys()].filter(k => !ix.order.includes(k))]
     : [...map.keys()].sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
-  const base = room + '/' + (ix === R.indexes[0] ? '' : ix.key + '/');
+  const base = room + '/' + ix.key + '/';
   let letter = '';
   const col1 = keys.map(k => {
     if (!map.has(k)) return `<li class="empty">${esc(k)}</li>`;
     const L = sortKey(k)[0].toUpperCase(); const head = !ix.order && L !== letter ? `<li class="letter">${esc(L)}</li>` : ''; letter = L;
     return head + `<li><a href="${href(base + slug(k))}"${k === key ? ' aria-current="true"' : ''}>${esc(k)}</a> <span class="n">${map.get(k).length}</span></li>`;
   }).join('');
-  const modes = R.indexes.length > 1 ? `<p class="modes">${R.indexes.map(i => `<a href="${href(room + (i === R.indexes[0] ? '' : '/' + i.key))}"${i === ix ? ' aria-current="true"' : ''}>${i.label}</a>`).join('<span class="sep"> / </span>')}</p>` : '';
+  const modes = R.indexes.length > 1 ? `<p class="modes">${R.indexes.map(i => `<a href="${href(room + '/' + i.key)}"${i === ix ? ' aria-current="true"' : ''}>${i.label}</a>`).join('<span class="sep"> / </span>')}</p>` : '';
   const when = e => Date.parse('1 ' + (e.borrowed || e.visited || '')) || 0;
   const list = key ? map.get(key).slice().sort(key === 'borrowed' ? (a, b) => when(a) - when(b) : (a, b) => a.no < b.no ? -1 : 1) : [];
-  const col2 = key ? `<p class="back"><a href="${href(room + (ix === R.indexes[0] ? '' : '/' + ix.key))}">${ix.label}</a></p><p class="head">${esc(key)}</p><ol>${list.map(e =>
+  const col2 = key ? `<p class="back"><a href="${href(room + '/' + ix.key)}">${ix.label}</a></p><p class="head">${esc(key)}</p><ol>${list.map(e =>
     `<li><a href="${href(e.no)}"${entry && e.no === entry.no ? ' aria-current="true"' : ''}><span class="t">${esc(e.title)}</span><span class="m">${esc(R.line(e))}</span></a></li>`).join('')}</ol>` : '';
   const col3 = entry ? `<p class="back"><a href="${href(base + slug(key))}">${esc(key)}</a></p>
     <p class="no">${esc(entry.no)}${entry.type ? ' · ' + esc(entry.type) : ''}${entry.status ? ' · ' + esc(entry.status) : ''}</p><h1>${esc(entry.title)}</h1>
@@ -140,20 +140,28 @@ function pRoom(room, ixKey, key, entry) {
     ${entry.note ? `<p class="note">${esc(entry.note)}</p>` : ''}
     ${names(entry.author).length && room === 'library' ? `<p class="who">${names(entry.author).map(n => `<a href="${href('library/names/' + slug(n))}">${esc(n)}</a>`).join('<span class="sep">, </span>')}</p>` : ''}
     ${entry.place || entry.chapter ? `<p class="who where">${[entry.place && `<a href="${href('library/places/' + slug(entry.place))}">${esc(entry.place)}</a>`, ...(entry.chapter || '').split(',').map(c => c.trim()).filter(Boolean).map(c => `<a href="${href('library/formation/' + slug(c))}">${esc(c)}</a>`)].filter(Boolean).join('<span class="sep">, </span>')}</p>` : ''}
-    <p class="terms">${entry.terms.map(t => `<a href="${href(room + '/' + (ix.key === 'terms' ? '' : 'terms/') + slug(t))}"${t === key ? ' aria-current="true"' : ''}>${esc(t)}</a>`).join('<span class="sep">, </span>')}</p>
+    <p class="terms">${entry.terms.map(t => `<a href="${href(room + '/terms/' + slug(t))}"${t === key ? ' aria-current="true"' : ''}>${esc(t)}</a>`).join('<span class="sep">, </span>')}</p>
     ${entry.link ? `<p><a class="ext" href="${esc(entry.link)}" target="_blank" rel="noopener">${esc(entry.link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').slice(0, 48))} ↗</a></p>` : ''}` : '';
-  const now = room === 'library' && !key ? D.items.filter(e => /reading/i.test(e.status || '')) : [];
-  const nowHtml = now.length ? `<p class="nowh">Reading now</p><ul class="now">${now.map(e => `<li><a href="${href(e.no)}">${esc(e.title)}</a> <span class="n">${esc(names(e.author)[0] || '')}</span></li>`).join('')}</ul>` : '';
   const depth = entry ? 3 : key ? 2 : 1;
   app.innerHTML = header(room) + `<main class="lib" data-depth="${depth}">
-    <section class="c1" aria-label="${ix.label}"><p class="intro">${esc(R.intro)}</p>${nowHtml}${modes}<ul>${col1}</ul></section>
+    <section class="c1" aria-label="${ix.label}">${modes}<ul>${col1}</ul></section>
     <section class="c2" aria-label="Entries">${col2}</section>
     <section class="c3" aria-label="Entry">${col3}</section></main>`;
   const on = app.querySelector('.c1 ul [aria-current]'); if (on) on.scrollIntoView({block: 'nearest'});
   document.title = (entry ? entry.title : key || R.label) + ' — ' + SITE.name;
 }
 
-function pHome() { app.innerHTML = `<main class="home"><a href="${href('library')}">${esc(SITE.name)}</a></main>`; document.title = SITE.name; }
+// the threshold: the room's sentence and its ways in, nothing more until one is chosen
+function pThreshold(room) {
+  const R = ROOMS[room], D = DATA[room];
+  const now = D.items.filter(e => /reading/i.test(e.status || ''));
+  app.innerHTML = header(room) + `<main class="page threshold">
+    <p class="intro">${esc(R.intro)}</p>
+    <ul class="ways">${R.indexes.map(i => `<li><a href="${href(room + '/' + i.key)}">${i.label}</a></li>`).join('')}</ul>
+    ${now.length ? `<p class="nowh">Reading now</p><ul class="now">${now.map(e => `<li><a href="${href(e.no)}">${esc(e.title)}</a> <span class="n">${esc(names(e.author)[0] || '')}</span></li>`).join('')}</ul>` : ''}</main>`;
+  document.title = R.label + ' — ' + SITE.name;
+}
+function pHome() { app.innerHTML = `<main class="home"><a href="${href('about')}">${esc(SITE.name)}</a></main>`; document.title = SITE.name; }
 function pAbout() {
   app.innerHTML = header('about') + `<main class="page">${SITE.about.map(p => `<p>${esc(p)}</p>`).join('')}<p class="gray req">${esc(SITE.request)}</p></main>`;
   document.title = 'About — ' + SITE.name;
@@ -181,7 +189,8 @@ function render() {
   if (ROOMS[room]) return load(room).then(D => {
     const R = ROOMS[room];
     let parts = isEntry ? [] : r.split('/').slice(1), ixKey = R.indexes[0].key, key = '', entry = null;
-    if (parts[0] && R.indexes.some(i => i.key === parts[0] && i !== R.indexes[0])) { ixKey = parts.shift(); }
+    if (!isEntry && !parts.length) return pThreshold(room);
+    if (parts[0] && R.indexes.some(i => i.key === parts[0])) { ixKey = parts.shift(); }
     if (parts[0]) key = [...D.idx[ixKey].keys()].find(k => slug(k) === parts[0]) || '';
     if (isEntry) {
       entry = D.items.find(e => e.no === r) || null;
