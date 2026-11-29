@@ -87,3 +87,8 @@ ul,ol{list-style:none;margin:0;padding:0}
 .c3 .where{margin-top:6px}
 .c1 .empty{color:var(--g2)}
 .page .req{margin-top:2.2em}
+/* reading room threshold */
+.threshold .intro{max-width:24em;margin-bottom:2.2em}
+.ways li{padding:3px 0}
+.ways a{border-bottom:1px solid transparent}.ways a:hover{border-bottom-color:var(--k)}
+.threshold .nowh{margin-top:2.6em}
