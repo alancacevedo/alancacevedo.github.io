@@ -9,7 +9,7 @@ const SITE = {
   arena: 'https://www.are.na/period-jrq17mezpck',
   about: [
     // the approved bio goes here, one paragraph per line
-    'Alan Acevedo is a designer and artist based in New York.'
+    'Alan Acevedo is a designer based in New York.'
   ],
   request: 'CV and portfolio available upon request.'
 };
