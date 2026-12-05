@@ -91,10 +91,13 @@ Good habits:
 - Every **type** is automatically a term too, and every **author** is automatically a Name.
 - Text with commas is fine; the spreadsheet adds the quotation marks for you.
 
-## 5. The four ways in
+## 5. The constellation and the three ways in
 
-The Reading Room has four indexes, all built from library.csv: **Terms** (the terms column), **Names** (authors),
-**Places** (the place column) and **Formation** (the chapter column).
+The Reading Room opens on a constellation: every row of library.csv is a point, and points that share terms gather
+together. Choosing a point draws lines to everything that shares a person or a term with it. Search sits above it.
+
+Under the search are three indexes, all built from library.csv: **Terms** (the terms column), **Names** (authors)
+and **Formation** (the chapter column). The place column is still shown on each entry, but it is not an index.
 
 - A building you've stood in: type `building`, fill **place** and **visited**.
 - A lecture: type `lecture`, title of the talk, speaker as author, place and date (year), chapter.
