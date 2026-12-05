@@ -17,7 +17,7 @@ no,type,title,author,year,place,visited,borrowed,chapter,terms,status,note,link
 0.016,book,Diagram Diaries,Peter Eisenman,1999,,,,Princeton,"diagram, form",,,
 0.017,book,"Written into the Void: Selected Writings, 1990–2004",Peter Eisenman,2007,,,,Texas A&M,"theory, form",,,
 0.018,book,Contested Symmetries and Other Predicaments in Architecture,Preston Scott Cohen,2001,,,September 2022,Princeton,"symmetry, geometry, projection, borrowed",,,
-0.019,text,Grids,Rosalind Krauss,1979,,,,Princeton,"grid, art",,,
+0.019,text,Grids,Rosalind Krauss,1979,,,,Princeton,"grid, art",,,https://www.jstor.org/stable/778321
 0.020,book,Formless: A User's Guide,Yve-Alain Bois and Rosalind Krauss,1997,,,,Princeton,"form, art",,,
 0.021,text,A Picturesque Stroll around Clara-Clara,Yve-Alain Bois,1984,,,,Princeton,"art, movement, perspective",,,
 0.022,text,Diagrams,Douglas Graf,1986,,,,Princeton,"diagram, form",,,
@@ -37,7 +37,7 @@ no,type,title,author,year,place,visited,borrowed,chapter,terms,status,note,link
 0.036,book,Ladders,Albert Pope,1996,,,,"Texas A&M, Princeton","city, grid, urbanism",,,
 0.037,book,Architecture and Abstraction,Pier Vittorio Aureli,2023,,,,Princeton,theory,,,
 0.038,book,The Possibility of an Absolute Architecture,Pier Vittorio Aureli,2011,,,May 2023,Texas A&M,"city, form, theory, borrowed",,,
-0.039,text,"Life, Abstracted: Notes on the Floor Plan",Pier Vittorio Aureli,2017,,,,Princeton,"plan, house, labor",,,
+0.039,text,"Life, Abstracted: Notes on the Floor Plan",Pier Vittorio Aureli,2017,,,,Princeton,"plan, house, labor",,,https://www.e-flux.com/architecture/representation/159199/life-abstracted-notes-on-the-floor-plan/
 0.040,book,The City as a Project,Pier Vittorio Aureli (ed.),2013,,,,Princeton,"city, urbanism",,,
 0.041,book,New Flatness: Surface Tension in Digital Architecture,Alicia Imperiale,2000,,,,Princeton,"surface, digital",,,
 0.042,book,Nothing Less Than Literal: Architecture after Minimalism,Mark Linder,2004,,,,Princeton,"art, criticism",,,
@@ -63,7 +63,7 @@ no,type,title,author,year,place,visited,borrowed,chapter,terms,status,note,link
 0.062,book,Delirious New York,Rem Koolhaas,1978,New York,,,Princeton,"city, grid",,,
 0.063,book,"S,M,L,XL","OMA, Rem Koolhaas and Bruce Mau",1995,,,,Princeton,"city, scale",,,
 0.064,text,The Generic City,Rem Koolhaas,1995,,,,"Texas A&M, Princeton","city, globalization",,,
-0.065,text,Junkspace,Rem Koolhaas,2001,,,,Princeton,"space, capitalism",,,
+0.065,text,Junkspace,Rem Koolhaas,2001,,,,Princeton,"space, capitalism",,,https://www.jstor.org/stable/779098
 0.066,project,"Exodus, or the Voluntary Prisoners of Architecture","Rem Koolhaas, Elia Zenghelis, Madelon Vriesendorp and Zoe Zenghelis",1972,London,,,Princeton,"city, wall, utopia",,,
 0.067,project,No-Stop City,Archizoom,1970,,,,Princeton,"city, utopia, grid",,,
 0.068,project,Stop City,DOGMA,2007,,,,Princeton,"city, wall, form",,,
@@ -73,7 +73,7 @@ no,type,title,author,year,place,visited,borrowed,chapter,terms,status,note,link
 0.072,book,The Architecture of the City,Aldo Rossi,1966,,,,"Texas A&M, Princeton","city, type, memory",,,
 0.073,book,Teaching to Transgress,bell hooks,1994,,,,Princeton,"pedagogy, criticism",,,
 0.074,book,Outlaw Culture: Resisting Representations,bell hooks,1994,,,November 2024,Princeton,"race, art, criticism, borrowed",,,
-0.075,text,Postmodern Blackness,bell hooks,1990,,,,Princeton,"race, blackness, postmodernism",,,
+0.075,text,Postmodern Blackness,bell hooks,1990,,,,Princeton,"race, blackness, postmodernism",,,https://www.pomoculture.org/?p=5780
 0.076,book,The Postmodern Condition,Jean-François Lyotard,1979,,,,Princeton,"postmodernism, knowledge",,,
 0.077,book,The Condition of Postmodernity,David Harvey,1989,,,,Princeton,"postmodernism, capitalism, city",,,
 0.078,book,The Cultural Turn,Fredric Jameson,1998,,,,Princeton,"postmodernism, capitalism, criticism",,,
@@ -83,13 +83,13 @@ no,type,title,author,year,place,visited,borrowed,chapter,terms,status,note,link
 0.082,text,"The Real and the Theoretical, 1968",Lucia Allais,2010,,,,Princeton,"theory, history",,,
 0.083,book,The Global City,Saskia Sassen,1991,,,,Princeton,"city, globalization",,,
 0.084,book,Down to Earth: Politics in the New Climatic Regime,Bruno Latour,2018,,,,Princeton,"climate, politics",,,
-0.085,text,Why Has Critique Run Out of Steam?,Bruno Latour,2004,,,,Princeton,criticism,,,
+0.085,text,Why Has Critique Run Out of Steam?,Bruno Latour,2004,,,,Princeton,criticism,,,https://www.journals.uchicago.edu/doi/10.1086/421123
 0.086,book,The World as an Architectural Project,"Hashim Sarkis, Roi Salgueiro Barrio and Gabriel Kozlowski",2019,,,,Princeton,"world, territory, scale",,,
 0.087,book,Climates: Architecture and the Planetary Imaginary,James Graham (ed.),2016,,,,Princeton,"climate, planet",,,
 0.088,text,Architecture and the Death of Carbon Modernity,Elisa Iturbe,2019,,,,Princeton,"climate, energy, form",,,
 0.089,text,After Comfort,Daniel A. Barber,2019,,,,Princeton,"comfort, climate",,,
-0.090,text,The Universal Right to Breathe,Achille Mbembe,2020,,,,Princeton,"climate, politics, planet",,,
-0.091,text,Contradictions of Capital and Care,Nancy Fraser,2016,,,,Princeton,"labor, capitalism",,,
+0.090,text,The Universal Right to Breathe,Achille Mbembe,2020,,,,Princeton,"climate, politics, planet",,,https://www.journals.uchicago.edu/doi/full/10.1086/711437
+0.091,text,Contradictions of Capital and Care,Nancy Fraser,2016,,,,Princeton,"labor, capitalism",,,https://newleftreview.org/issues/ii100/articles/nancy-fraser-contradictions-of-capital-and-care
 0.092,book,The Practice of Everyday Life,Michel de Certeau,1980,,,,Princeton,"everyday, city, walking",,,
 0.093,text,Everything Is Already an Image,John May,2017,,,,Princeton,"image, media, drawing",,,
 0.094,book,Pedagogy of the Oppressed,Paulo Freire,1968,,,,Princeton,"pedagogy, politics",,,
@@ -169,7 +169,7 @@ no,type,title,author,year,place,visited,borrowed,chapter,terms,status,note,link
 0.168,text,"Tlön, Uqbar, Orbis Tertius",Jorge Luis Borges,1940,,,,Princeton,"fiction, world",,,
 0.169,book,Mimesis: The Representation of Reality in Western Literature,Erich Auerbach,1946,,,,Princeton,"realism, fiction",,,
 0.170,book,The Return of the Real,Hal Foster,1996,,,,Princeton,"art, realism, criticism",,,
-0.171,text,An Archival Impulse,Hal Foster,2004,,,,Princeton,"memory, art",,,
+0.171,text,An Archival Impulse,Hal Foster,2004,,,,Princeton,"memory, art",,,https://www.jstor.org/stable/3397555
 0.172,book,La noche de Tlatelolco,Elena Poniatowska,1971,Mexico City,,,Princeton,"testimony, mexico, memory",,,
 0.173,text,Understanding a Photograph,John Berger,1974,,,,Princeton,photography,,,
 0.174,book,El reino de este mundo,Alejo Carpentier,1949,Haiti,,,Princeton,"fiction, history",,,
@@ -285,7 +285,7 @@ no,type,title,author,year,place,visited,borrowed,chapter,terms,status,note,link
 0.284,periodical,PIN–UP,,,New York,,,Princeton,"magazine, scale",,,
 0.285,periodical,032c,,,Berlin,,,,"magazine, scale",,,
 0.286,text,Reclaiming Plant Architecture,Sylvia Lavin,,,,,,"plants, ecology, criticism",,,https://www.e-flux.com/architecture/positions/280202/reclaiming-plant-architecture/
-0.287,text,Sculpture in the Expanded Field,Rosalind Krauss,1979,,,,,"art, landscape, criticism",,,
+0.287,text,Sculpture in the Expanded Field,Rosalind Krauss,1979,,,,,"art, landscape, criticism",,,https://www.jstor.org/stable/778224
 0.288,text,Architectural Representation beyond Perspectivism,Alberto Pérez-Gómez and Louise Pelletier,1992,,,,,"drawing, perspective, projection",,,https://www.jstor.org/stable/1567174
 0.289,practice,John Hejduk,,,New York,,,,"drawing, autonomy, theory",,,
 0.290,film,El enojo del río Uruguay,,,Río Uruguay,,,,"film, water, landscape",,,https://docbsas.com/films/el-enojo-del-rio-uruguay/
@@ -419,11 +419,11 @@ no,type,title,author,year,place,visited,borrowed,chapter,terms,status,note,link
 0.419,text,Gray Is Still the Color,The Menil Collection,,Houston,,,Texas A&M,"painting, museum, art",,,
 0.420,text,"Grey Is the Color: An Exhibition of Grisaille Painting, Foreword",Dominique de Menil,1974,Houston,,,Texas A&M,"painting, exhibition, art",,,
 0.421,text,How Do You Imitate a Building That You Have Never Seen?,Mario Carpo,2001,,,,Texas A&M,"image, digital, history",,,
-0.422,text,Designing and Living Instagram Photography,Lev Manovich,2016,,,,Texas A&M,"photography, media, digital",,,
+0.422,text,Designing and Living Instagram Photography,Lev Manovich,2016,,,,Texas A&M,"photography, media, digital",,,https://manovich.net/index.php/projects/designing-and-living-instagram-photography
 0.423,text,Images and Other Stuff,Mark Linder,2012,,,,Texas A&M,"image, media",,,
 0.424,book,Art Since 1900,"Hal Foster, Rosalind Krauss, Yve-Alain Bois and Benjamin H. D. Buchloh",2004,,,,Texas A&M,"art, history",,,
 0.425,book,Art in Theory 1900–2000,Charles Harrison and Paul Wood (eds.),1992,,,,Texas A&M,"art, theory, writing",,,
-0.426,text,Concerning the Spiritual in Art,Wassily Kandinsky,1911,,,,Texas A&M,"art, painting, spirit",,,
+0.426,text,Concerning the Spiritual in Art,Wassily Kandinsky,1911,,,,Texas A&M,"art, painting, spirit",,,https://www.gutenberg.org/ebooks/5321
 0.427,text,The Foundation and Manifesto of Futurism,Filippo Tommaso Marinetti,1909,,,,Texas A&M,"manifesto, movement, art",,,
 0.428,text,Dada Manifesto 1918,Tristan Tzara,1918,,,,Texas A&M,"manifesto, art",,,
 0.429,text,Manifesto of Surrealism,André Breton,1924,Paris,,,Texas A&M,"manifesto, art, dreams",,,
@@ -434,8 +434,8 @@ no,type,title,author,year,place,visited,borrowed,chapter,terms,status,note,link
 0.434,text,Specific Objects,Donald Judd,1965,,,,Texas A&M,"object, art",,,
 0.435,text,Notes on Sculpture,Robert Morris,1966,,,,Texas A&M,"object, body, art",,,
 0.436,text,Art and Objecthood,Michael Fried,1967,,,,Texas A&M,"object, criticism, art",,,
-0.437,text,Paragraphs on Conceptual Art,Sol LeWitt,1967,,,,Texas A&M,"art, language",,,
-0.438,text,A Provisional Theory of Non-Sites,Robert Smithson,1968,,,,Texas A&M,"art, landscape, territory",,,
+0.437,text,Paragraphs on Conceptual Art,Sol LeWitt,1967,,,,Texas A&M,"art, language",,,https://www.artforum.com/features/paragraphs-on-conceptual-art-211354/
+0.438,text,A Provisional Theory of Non-Sites,Robert Smithson,1968,,,,Texas A&M,"art, landscape, territory",,,https://holtsmithsonfoundation.org/provisional-theory-nonsites
 0.439,text,Art after Philosophy,Joseph Kosuth,1969,,,,Texas A&M,"art, language, philosophy",,,
 0.440,text,Why Have There Been No Great Women Artists?,Linda Nochlin,1971,,,,Texas A&M,"art, history, politics",,,
 0.441,text,The Originality of the Avant-Garde,Rosalind Krauss,1981,,,,Texas A&M,"art, grid, criticism",,,
