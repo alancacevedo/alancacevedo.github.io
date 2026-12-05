@@ -94,7 +94,7 @@ function csv(text) {
 const DATA = {};
 function load(room) {
   if (DATA[room]) return Promise.resolve(DATA[room]);
-  return fetch((PATH ? '/' : '') + ROOMS[room].file).then(r => r.text()).then(t => {
+  return fetch((PATH ? '/' : '') + ROOMS[room].file, {cache: 'no-cache'}).then(r => r.text()).then(t => {
     const items = csv(t).filter(e => e.no && e.title).map(e => {
       const terms = (e.terms ? e.terms.split(',') : []).map(s => s.trim().toLowerCase()).filter(Boolean);
       if (e.type && !terms.includes(e.type.toLowerCase())) terms.push(e.type.toLowerCase());
