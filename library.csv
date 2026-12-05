@@ -300,7 +300,7 @@ no,type,title,author,year,place,visited,borrowed,chapter,terms,status,note,link
 0.299,practice,Almost Studio,,,,,,,"exhibition, art",,,https://www.almost.studio/
 0.300,building,"The Urban Monument, Qujiang Museum of Fine Arts Extension",Neri&Hu,,Xi'an,,,,"museum, mass",,,https://www.neriandhu.com/en/works/the-urban-monument-qujiang-museum-of-fine-arts-extension
 0.301,practice,Rotor,,,Brussels,,,Princeton,"reuse, materials",,,https://www.rotordb.org/en/projects/publication
-0.302,text,Face à face: Virgil Abloh and Rem Koolhaas,System Magazine,,,,,,"fashion, conversation",,,https://system-magazine.com/issues/issue-10/face-a-face-virgil-abloh-rem-koolhaas
+0.302,text,Face à face: Virgil Abloh and Rem Koolhaas,Virgil Abloh and Rem Koolhaas,,,,,,"fashion, conversation",,,https://system-magazine.com/issues/issue-10/face-a-face-virgil-abloh-rem-koolhaas
 0.303,practice,Tomoaki Uno Architects,,,Nagoya,,,,"house, japan",,,https://unotomoaki.com/
 0.304,building,Fundación Museo Jorge Oteiza,Francisco Javier Sáenz de Oíza,2003,Alzuza,,,,"museum, mass, art",,,
 0.305,building,The Mercury Store,CO Adaptive Architecture,,New York,,,,"reuse, materials",,,
@@ -322,7 +322,6 @@ no,type,title,author,year,place,visited,borrowed,chapter,terms,status,note,link
 0.321,artist,Jojakim Cortis and Adrian Sonderegger,,,Zurich,,,,"photography, image, model",,,
 0.322,artist,David K. Ross,,,,,,,"photography, infrastructure",,,https://inferstructure.net/
 0.323,archive,ARCHIVE.pdf,,,,,,,"fashion, archive",,,https://beta.archivepdf.net/
-0.324,periodical,e-flux,,,New York,,,,"art, criticism, theory",,,https://www.e-flux.com/
 0.325,building,Museo Frida Kahlo (Casa Azul),,,Mexico City,October 2024,,Princeton,"house, museum, mexico",,,
 0.326,book,Stan Allen: Four Projects,Stan Allen,2017,,,September 2022,Princeton,"monograph, field, borrowed",,,
 0.327,book,Theoretical Anxiety and Design Strategies in the Work of Eight Contemporary Architects,Rafael Moneo,2004,,,March 2023,Princeton,"theory, criticism, borrowed",,,
@@ -449,3 +448,4 @@ no,type,title,author,year,place,visited,borrowed,chapter,terms,status,note,link
 0.448,book,The Green Studio Handbook,Alison Kwok and Walter Grondzik,2007,,,,Texas A&M,"environment, climate, building",,,
 0.449,book,The Structural Basis of Architecture,"Bjørn N. Sandaker, Arne P. Eggen and Mark R. Cruvellier",1992,,,,Texas A&M,"structure, engineering",,,
 0.450,book,Modern Architecture: A Critical History,Kenneth Frampton,1980,,,,Texas A&M,"modernism, history, criticism",,,
+0.451,book,Kazuo Shinohara,Yasumitsu Matsunaga,1982,,,,Princeton,"house, japan, monograph, borrowed",,"Institute for Architecture and Urban Studies, Catalogue 17.",
