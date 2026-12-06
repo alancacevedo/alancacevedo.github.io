@@ -9,7 +9,7 @@ const SITE = {
   formKey: '4133bf8b773b8eb6a052929816fec45d',
   // visits are counted by GoatCounter; see them at https://<code>.goatcounter.com
   counter: '',        // GoatCounter code, e.g. 'aaaeeo'
-  arena: 'https://www.are.na/period-jrq17mezpck',
+  arena: 'https://www.are.na/a-acevedo',
   about: [
     // the approved bio goes here, one paragraph per line
     'Alan Acevedo is a designer based in New York.'
