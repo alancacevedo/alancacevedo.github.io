@@ -279,11 +279,6 @@ no,type,title,author,year,place,visited,borrowed,chapter,terms,status,note,link
 0.278,periodical,October,MIT Press,,,,,Princeton,"art, criticism",,,
 0.279,periodical,Perspecta,Yale School of Architecture,,New Haven,,,Princeton,theory,,,
 0.280,periodical,AA Files,Architectural Association,,London,,,Princeton,"theory, history",,,
-0.281,periodical,El Croquis,,,Madrid,,,Princeton,"monograph, grid",,,
-0.282,periodical,a+u,,,Tokyo,,,Princeton,"monograph, grid",,,
-0.283,periodical,GA,,,Tokyo,,,Princeton,"monograph, grid",,,
-0.284,periodical,PIN–UP,,,New York,,,Princeton,"magazine, scale",,,
-0.285,periodical,032c,,,Berlin,,,,"magazine, scale",,,
 0.286,text,Reclaiming Plant Architecture,Sylvia Lavin,,,,,,"plants, ecology, criticism",,,https://www.e-flux.com/architecture/positions/280202/reclaiming-plant-architecture/
 0.287,text,Sculpture in the Expanded Field,Rosalind Krauss,1979,,,,,"art, landscape, criticism",,,https://www.jstor.org/stable/778224
 0.288,text,Architectural Representation beyond Perspectivism,Alberto Pérez-Gómez and Louise Pelletier,1992,,,,,"drawing, perspective, projection",,,https://www.jstor.org/stable/1567174
@@ -449,3 +444,7 @@ no,type,title,author,year,place,visited,borrowed,chapter,terms,status,note,link
 0.449,book,The Structural Basis of Architecture,"Bjørn N. Sandaker, Arne P. Eggen and Mark R. Cruvellier",1992,,,,Texas A&M,"structure, engineering",,,
 0.450,book,Modern Architecture: A Critical History,Kenneth Frampton,1980,,,,Texas A&M,"modernism, history, criticism",,,
 0.451,book,Kazuo Shinohara,Yasumitsu Matsunaga,1982,,,,Princeton,"house, japan, monograph, borrowed",,"Institute for Architecture and Urban Studies, Catalogue 17.",
+0.452,book,Thus Spoke Zarathustra,Friedrich Nietzsche,1883,,,,,"philosophy, fiction",reading,,
+0.453,book,Norwegian Wood,Haruki Murakami,1987,,,,,"fiction, memory",reading,,
+0.454,book,Kafka on the Shore,Haruki Murakami,2002,,,,,"fiction, dreams, memory",,,
+0.455,book,The Agony of Eros,Byung-Chul Han,2012,,,,,"philosophy, desire",reading,,
