@@ -21,7 +21,7 @@ const PROJECTS = [
   {title: 'Dreams', kind: 'Zine', date: 'December 2026', text: "A selection of this year's dreams, written down."}
 ];
 // the work first, then the reading room and the darkroom, then who and how to reach (the order most architects' sites keep)
-const NAV = [['projects', 'Projects'], ['library', 'Reading Room'], ['darkroom', 'Darkroom'], ['about', 'About'], ['contact', 'Contact']];
+const NAV = [['projects', 'Projects'], ['library', 'Reading Room'], ['darkroom', 'Darkroom'], ['about', 'About']];
 /* THE DARKROOM holds film photographs, one frame at a time. Add a frame like this:
    {file: 'darkroom/001.jpg', no: '001', date: 'March 2026', caption: ''}  (put the image in a folder named darkroom) */
 const FRAMES = [];
@@ -242,24 +242,22 @@ function pDark() {
 }
 
 function pHome() { page(''); app.innerHTML = `<main class="home"><a href="${href('about')}">${esc(SITE.name)}</a></main>`; document.title = SITE.name; }
+// about holds the bio and, beside it, the way to write
 function pAbout() {
   page('about');
   const fn = [];
-  app.innerHTML = header('about') + `<main class="g"><section class="m">${SITE.about.map(p => `<p>${notes(p, fn)}</p>`).join('')}${SITE.request ? `<p class="gray gap">${esc(SITE.request)}</p>` : ''}</section><section class="n">${margin(fn)}</section></main>`;
-  document.title = 'About — ' + SITE.name;
-}
-function pContact() {
-  page('contact');
-  app.innerHTML = header('contact') + `<main class="g">
-    <section class="l gray"><p><a class="u" href="${esc(SITE.arena)}" target="_blank" rel="noopener">Are.na</a></p></section>
-    <form class="m write" novalidate>
+  app.innerHTML = header('about') + `<main class="g">
+    <section class="m"><p class="h">About</p>${SITE.about.map(p => `<p>${notes(p, fn)}</p>`).join('')}${SITE.request ? `<p class="gray gap">${esc(SITE.request)}</p>` : ''}${fn.length ? `<div class="gap">${margin(fn)}</div>` : ''}</section>
+    <section class="n"><p class="h">Contact</p>
+    <form class="write" novalidate>
       <label>Name<input name="name" autocomplete="name" required></label>
       <label>Email, to reply<input name="email" type="email" autocomplete="email" required></label>
-      <label>Message<textarea name="message" rows="7" required></textarea></label>
+      <label>Message<textarea name="message" rows="6" required></textarea></label>
       <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p><button type="submit">Send</button> <span class="note" role="status"></span></p>
-    </form></main>`;
-  document.title = 'Contact — ' + SITE.name;
+    </form>
+    <p class="gap"><a class="u" href="${esc(SITE.arena)}" target="_blank" rel="noopener">Are.na</a></p></section></main>`;
+  document.title = 'About — ' + SITE.name;
   const f = app.querySelector('form'), note = f.querySelector('.note');
   f.addEventListener('submit', async ev => {
     ev.preventDefault();
@@ -277,6 +275,8 @@ function pContact() {
     } catch (e) { note.textContent = 'It did not send. Please try again.'; f.querySelector('button').disabled = false; }
   });
 }
+// the old contact address opens About
+function pContact() { pAbout(); }
 function pProjects() {
   page('projects');
   app.innerHTML = header('projects') + `<main class="g">${PROJECTS.map((p, i) =>
