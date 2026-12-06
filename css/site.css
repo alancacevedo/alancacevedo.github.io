@@ -137,3 +137,9 @@ sup.fn{color:var(--k);margin-left:.1em}
 
 /* section labels (About, Contact): the record label, on its own */
 .h{font-size:var(--small);letter-spacing:.04em;text-transform:uppercase;color:var(--g);margin-bottom:.9em}
+/* contact: a small link under the bio that opens a small form in place */
+.reach .open{font:inherit;color:var(--k);background:none;border:0;padding:0;cursor:pointer;border-bottom:1px solid var(--g2)}
+.reach .open:hover,.reach .open[aria-expanded="true"]{border-bottom-color:var(--k)}
+.m > .write{font-size:13px;max-width:24em;margin-top:1.2em}
+.m > .write label{margin-bottom:1em}
+.m > .write input,.m > .write textarea{padding:.2em 0}
