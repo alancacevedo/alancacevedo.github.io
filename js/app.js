@@ -14,7 +14,7 @@ const SITE = {
     // the approved bio goes here, one paragraph per line
     'Alan Acevedo is a designer based in New York.'
   ],
-  request: 'CV and portfolio available upon request.'
+  request: ''
 };
 const PROJECTS = [
   {title: 'Photographs', kind: 'Zine', date: 'December 2026', text: 'A selection of photographs, printed.'},
@@ -252,7 +252,7 @@ function pThreshold(room) {
 }
 function pHome() { app.innerHTML = `<main class="home"><a href="${href('about')}">${esc(SITE.name)}</a></main>`; document.title = SITE.name; }
 function pAbout() {
-  app.innerHTML = header('about') + `<main class="page">${SITE.about.map(p => `<p>${esc(p)}</p>`).join('')}<p class="gray req">${esc(SITE.request)}</p></main>`;
+  app.innerHTML = header('about') + `<main class="page">${SITE.about.map(p => `<p>${esc(p)}</p>`).join('')}${SITE.request ? `<p class="gray req">${esc(SITE.request)}</p>` : ''}</main>`;
   document.title = 'About — ' + SITE.name;
 }
 function pContact() {
