@@ -135,3 +135,5 @@ sup.fn{color:var(--k);margin-left:.1em}
 .fns li + li{margin-top:.5em}
 .fns sup.fn{margin:0 .35em 0 0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
 
+/* section labels (About, Contact): the record label, on its own */
+.h{font-size:var(--small);letter-spacing:.04em;text-transform:uppercase;color:var(--g);margin-bottom:.9em}
