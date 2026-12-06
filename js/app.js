@@ -242,23 +242,24 @@ function pDark() {
 }
 
 function pHome() { page(''); app.innerHTML = `<main class="home"><a href="${href('about')}">${esc(SITE.name)}</a></main>`; document.title = SITE.name; }
-// about holds the bio and, beside it, the way to write
+// about holds the bio; Contact beneath it opens a small form in place
 function pAbout() {
   page('about');
   const fn = [];
   app.innerHTML = header('about') + `<main class="g">
-    <section class="m"><p class="h">About</p>${SITE.about.map(p => `<p>${notes(p, fn)}</p>`).join('')}${SITE.request ? `<p class="gray gap">${esc(SITE.request)}</p>` : ''}${fn.length ? `<div class="gap">${margin(fn)}</div>` : ''}</section>
-    <section class="n"><p class="h">Contact</p>
-    <form class="write" novalidate>
+    <section class="m"><p class="h">About</p>${SITE.about.map(p => `<p>${notes(p, fn)}</p>`).join('')}${SITE.request ? `<p class="gray gap">${esc(SITE.request)}</p>` : ''}${fn.length ? `<div class="gap">${margin(fn)}</div>` : ''}
+    <p class="gap reach"><button type="button" class="open" aria-expanded="false">Contact</button><span class="c">, </span><a class="u" href="${esc(SITE.arena)}" target="_blank" rel="noopener">Are.na</a></p>
+    <form class="write" novalidate hidden>
       <label>Name<input name="name" autocomplete="name" required></label>
       <label>Email, to reply<input name="email" type="email" autocomplete="email" required></label>
-      <label>Message<textarea name="message" rows="6" required></textarea></label>
+      <label>Message<textarea name="message" rows="4" required></textarea></label>
       <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p><button type="submit">Send</button> <span class="note" role="status"></span></p>
-    </form>
-    <p class="gap"><a class="u" href="${esc(SITE.arena)}" target="_blank" rel="noopener">Are.na</a></p></section></main>`;
+    </form></section></main>`;
   document.title = 'About — ' + SITE.name;
-  const f = app.querySelector('form'), note = f.querySelector('.note');
+  const f = app.querySelector('form'), note = f.querySelector('.note'), open = app.querySelector('.open');
+  // Contact opens the small form in place, and closes it again
+  open.addEventListener('click', () => { f.hidden = !f.hidden; open.setAttribute('aria-expanded', String(!f.hidden)); if (!f.hidden) f.querySelector('input').focus(); });
   f.addEventListener('submit', async ev => {
     ev.preventDefault();
     const d = Object.fromEntries(new FormData(f));
