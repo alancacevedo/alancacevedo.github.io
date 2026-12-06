@@ -10,9 +10,9 @@ What you see is what you upload. If you can edit an HTML file and push to GitHub
 ```
 index.html        the empty page shell; the script fills it in
 404.html          an exact copy of index.html (lets addresses like /0.217 work on GitHub Pages)
-css/site.css      the look: type, gray, spacing, the three columns
+css/site.css      the look: one grid, one type size, the black bar, the gray
 js/app.js         the words and the behaviour. Everything you'll usually edit is in the top section.
-library.csv       the Reading Room: one row per reference, place, lecture or trip
+library.csv       the Reading Room: one row per text, book, building, film or object
 ```
 
 You will mostly touch two files: **library.csv** and the **top of js/app.js**.
@@ -70,62 +70,55 @@ Open **library.csv** in Numbers, Excel or Google Sheets. One row per reference:
 | column | what goes in it | example |
 |---|---|---|
 | no | its address: 0. plus three digits, never reused | 0.325 |
-| type | book, text, building, project, practice, film, exhibition, artist, artwork, periodical, landscape, archive, lecture, trip | book |
+| type | book, text, building, project, film, exhibition, artwork, periodical, landscape, archive (practice and artist rows are kept but not shown) | book |
 | title | the title as you want it shown | The Agony of Eros |
-| author | people separated by commas or "and"; each becomes a Name | Byung-Chul Han |
+| author | shown as a credit under the title; not browsable | Byung-Chul Han |
 | year | first publication or completion; leave blank if unsure | 2012 |
-| place | city or region; it becomes a Place | Columbus |
-| visited | when you were there, if you were | October 2024 |
-| borrowed | when you borrowed it from a library; add the term `borrowed` too | May 2023 |
-| chapter | which chapter(s) of your formation it belongs to, separated by commas (see FORMATION in app.js) | Texas A&M, Princeton |
-| terms | your index words, separated by commas, lower case | love, body, philosophy |
+| place, visited, chapter | kept for your own records; not shown on the site | |
+| borrowed | when you borrowed it from a library; shown in the record | May 2023 |
+| terms | the concepts, separated by commas, lower case | philosophy, desire |
 | status | `reading` puts it under "Reading now"; otherwise leave blank | reading |
-| note | one line in your own words, shown when it's opened | |
-| link | full web address, optional | https://… |
+| note | shown as a footnote in the margin; write [[ ]] around parts to make several footnotes | |
+| link | full web address, optional; shown in blue under Read | https://… |
 
 Then **export as CSV (UTF-8)** with the same name, `library.csv`, and commit it.
 In Numbers: File › Export To › CSV, Text Encoding Unicode (UTF-8).
 
 Good habits:
-- **Terms are the soul of the index.** Reuse the same word ("body", not sometimes "the body"). A term with one reference is fine, but a term shared by several is where the connections appear.
-- Every **type** is automatically a term too, and every **author** is automatically a Name.
+- **Concepts are the soul of the room.** Reuse the same word ("body", not sometimes "the body"). A concept shared by several entries is where the connections appear.
+- Places (america, japan, mexico, brazil) and forms (monograph, magazine, manifesto, conversation, exhibition) written in terms are not shown as concepts; forms appear next to the type. The lists are at the top of js/app.js.
 - Text with commas is fine; the spreadsheet adds the quotation marks for you.
 
-## 5. The constellation and the three ways in
+## 5. The Reading Room
 
-The Reading Room opens on a constellation: every row of library.csv is a point, and points that share terms gather
-together. Choosing a point draws lines to everything that shares a person or a term with it. Search sits above it.
+Every concept sits in one paragraph, with a small number for how many entries hold it. Choosing a concept puts it in the
+black bar; the concepts it shares entries with stay black, the rest turn gray, and their small numbers count what they share.
+Beneath is the catalogue: number, year, type, then title and author. Down the right edge runs every catalogue number;
+the ones in play are black. Each entry shows its record on the left, its concepts in the middle, and what it shares on the right.
+Going back (the browser's back, or "Back") returns to the same scroll and search.
 
-Under the search are three indexes, all built from library.csv: **Terms** (the terms column), **Names** (authors)
-and **Formation** (the chapter column). The place column is still shown on each entry, but it is not an index.
+## 5b. The Darkroom
 
-- A building you've stood in: type `building`, fill **place** and **visited**.
-- A lecture: type `lecture`, title of the talk, speaker as author, place and date (year), chapter.
-- A trip: type `trip`, e.g. "Belgium, spring 2024", with the chapter it happened in. The buildings you saw get their own rows with the same visited date.
+Film photographs, one frame at a time, on black. Put the image files in a folder named `darkroom`, then add a line per
+frame to FRAMES at the top of js/app.js: `{file: 'darkroom/001.jpg', no: '001', date: 'March 2026', caption: ''}`.
 
-Formation chapters are listed, in order, at the top of js/app.js:
-
-```js
-const FORMATION = ['Texas A&M', 'Barcelona', 'Los Angeles', 'Princeton', 'Tokyo', 'Milan', 'New York'];
-```
-
-A chapter with nothing in it yet shows in gray. Add, rename or reorder chapters here; spell them exactly the same in the chapter column.
-
-## 6. Change words: name, About, contact, projects
+## 6. Change words: name, About, projects, tabs
 
 Open **js/app.js**. Everything editable is in the first block, between the `SETTINGS` lines:
 
 ```js
 const SITE = {
   name: 'Alan Acevedo',              // header and home page
-  email: '…', phone: '…', arena: '…',
-  about: [ 'First paragraph.', 'Second paragraph.' ],
-  request: 'CV and portfolio available upon request.'
+  arena: '…',
+  about: [ 'First paragraph.', 'A sentence with a footnote[[the note]].' ],
+  request: ''                        // an optional gray line under the bio
 };
 const PROJECTS = [
   {title: 'Photographs', kind: 'Zine', date: 'December 2026', text: '…'},
 ];
-const NAV = [['library', 'Reading Room'], ['projects', 'Projects'], ['about', 'About'], ['contact', 'Contact']];
+const NAV = [['projects', 'Projects'], ['library', 'Reading Room'], ['darkroom', 'Darkroom'], ['about', 'About'], ['contact', 'Contact']];
+const FRAMES = [];                   // the Darkroom
+const INTRO = '';                    // an optional line at the top of the Reading Room
 ```
 
 Keep the quotation marks and commas exactly as they are. If a sentence contains an apostrophe,
@@ -138,7 +131,8 @@ Open **css/site.css**. The top lines set the whole palette:
 ```css
 --k:#111;      /* text */
 --g:#8f8f8f;   /* gray */
-font: 400 16px/1.45 "Areal", Arial …   /* one size for everything */
+font: 400 16px/1.45 "Helvetica Neue", Helvetica, Arial …   /* one size for everything */
+--blue:#1f2bff; /* only for links that leave the site */
 ```
 
 ## 8. Publishing workflow
