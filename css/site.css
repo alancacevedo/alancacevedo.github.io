@@ -8,7 +8,7 @@ MARKS   a black bar marks where you are (the tab, the chosen concept, the entry'
         No lines, no boxes.
 COLOUR  white, black, two grays; one blue for what leaves the room. The Darkroom is the same, inverted.
 */
-:root{color-scheme:light;--bg:#fff;--k:#111;--g:#8f8f8f;--g2:#cfcfcf;--blue:#1f2bff;--m:clamp(20px,3vw,40px);--top:64px;--small:10px;--rail:44px}
+:root{color-scheme:light;--bg:#fff;--k:#111;--g:#8f8f8f;--g2:#cfcfcf;--blue:#1f2bff;--m:clamp(20px,3vw,40px);--top:24px;--small:10px;--rail:44px;--side:9.5rem}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--k);font:400 16px/1.45 "Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;-webkit-font-smoothing:antialiased}
@@ -27,25 +27,34 @@ sup.no{margin:0 .4em 0 0}
 .u{border-bottom:1px solid var(--g2)}.u:hover{border-bottom-color:var(--k);color:var(--k)}
 .ext{color:var(--blue)}.ext:hover{color:var(--k)}
 /* the black bar: where you are */
-.hl,.top a[aria-current] span,.concepts a.sel span{background:var(--k);color:var(--bg);padding:0 .18em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hl,.concepts a.sel span{background:var(--k);color:var(--bg);padding:0 .18em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 /* the grid, shared by every tab */
-.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--m);padding:0 calc(var(--m) + var(--rail)) 0 var(--m)}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--m);padding:0 calc(var(--m) + var(--rail)) 0 calc(var(--m) + var(--side))}
+.g .g{padding:0}
 .l{grid-column:1}
 .m{grid-column:2}
 .n{grid-column:3}
 .mn{grid-column:2 / span 2}
 main.g{padding-top:24px;padding-bottom:120px;row-gap:48px;align-items:start}
 
-/* home */
+/* the entrance: one doorway on the white page; through it, a sliver of a Darkroom frame.
+   Pointing at it, the door opens a little wider. */
 .home{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:var(--m)}
+.door{display:block;width:clamp(64px,7vw,104px);aspect-ratio:1/2.3;overflow:hidden;background:#0b0b0b;transition:width .6s ease}
+.door img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:.92;transition:opacity .6s ease}
+.door:hover,.door:focus-visible{width:clamp(96px,11vw,160px)}
+.door:hover img{opacity:1}
 
-/* header: the name over the record column, the tabs over the matter */
-.top{height:var(--top);align-items:center}
-.top nav a{white-space:nowrap}
-.top nav a span{color:var(--g)}
-.top nav a:hover span{color:var(--k)}
-.top nav a[aria-current] span{color:var(--bg)}
+/* the rooms: a quiet list down the left edge, on every page but the entrance */
+.side{position:fixed;top:var(--top);left:var(--m);width:calc(var(--side) - 1rem);z-index:3}
+.side nav a{display:block;white-space:nowrap}
+.side nav a span{color:var(--g)}
+.side nav a:hover span{color:var(--k)}
+.side nav a[aria-current] span{color:var(--bg);background:var(--k);padding:0 .18em;margin-left:-.18em}
+.side .out{display:block;width:7px;height:16px;border:1px solid var(--g2);margin-top:1.45em}
+.side .out:hover{border-color:var(--k)}
+
 
 /* stacked records (left column) */
 .rec-v p{margin:0}
@@ -69,19 +78,26 @@ main.g{padding-top:24px;padding-bottom:120px;row-gap:48px;align-items:start}
 .rows li{padding:2px 0}
 .rec{display:grid;grid-template-columns:4.2rem 3.6rem minmax(0,1fr);column-gap:.6rem;color:var(--g)}
 .rec span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rows .t{-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rows .t{-webkit-box-decoration-break:clone;box-decoration-break:clone;color:var(--g)}
+/* what can be opened (a link to read, an image to see) reads black; the rest stays gray */
+.rows li.open .t{color:var(--k)}
+.rows li > a.g:hover .t{color:var(--bg)}
 
 /* one entry */
+.ref{margin:0 0 1.45em}
+.ref img{display:block;max-width:100%;max-height:62vh;height:auto}
+.ref figcaption{font-size:var(--small);letter-spacing:.02em;margin-top:6px}
 .entry .note{font-family:"Times New Roman",Times,serif;font-size:19px;line-height:1.3;max-width:24em}
 .entry .m a:hover{color:var(--g)}
 .kin li{margin-top:6px}
+.kin li > a{color:var(--g)}.kin li.open > a{color:var(--k)}
 .kin a:hover{color:var(--g)}
 
 /* projects */
 .item h1 + p{margin-top:0}
 
 /* the rail: every catalogue number down the right edge, like a spine */
-.rail{position:fixed;top:var(--top);right:0;bottom:0;width:44px;overflow-y:auto;scrollbar-width:none;padding:4px 10px 40px 0;text-align:right;font-size:var(--small);line-height:12px;font-feature-settings:"tnum";letter-spacing:.02em;z-index:2;background:var(--bg)}
+.rail{position:fixed;top:0;right:0;bottom:0;width:44px;overflow-y:auto;scrollbar-width:none;padding:4px 10px 40px 0;text-align:right;font-size:var(--small);line-height:12px;font-feature-settings:"tnum";letter-spacing:.02em;z-index:2;background:var(--bg)}
 .rail::-webkit-scrollbar{display:none}
 .rail a{display:block;color:var(--g)}
 .rail.lit a{color:var(--g2)}
@@ -92,7 +108,7 @@ main.g{padding-top:24px;padding-bottom:120px;row-gap:48px;align-items:start}
 /* the darkroom: everything inverted */
 html:has(body.dark){background:#0b0b0b}
 body.dark{--bg:#0b0b0b;--k:#f2f2f2;--g:#7d7d7d;--g2:#3a3a3a;color-scheme:dark}
-.frame img{display:block;max-width:100%;max-height:calc(100vh - var(--top) - 140px);height:auto}
+.frame img{display:block;max-width:100%;max-height:calc(100vh - 160px);height:auto}
 .dk .frame + p{margin-top:10px}
 
 /* contact form */
@@ -106,11 +122,12 @@ body.dark{--bg:#0b0b0b;--k:#f2f2f2;--g:#7d7d7d;--g2:#3a3a3a;color-scheme:dark}
 
 /* phone: one column, the record first */
 @media (max-width:760px){
-  :root{--top:auto}
+  :root{--side:0px}
   .g{grid-template-columns:minmax(0,1fr);row-gap:20px}
+  .side{position:static;width:auto;padding:16px var(--m) 0}
+  .side nav{display:flex;flex-wrap:wrap;column-gap:.8em}
+  .side .out{display:none}
   .l,.m,.n,.mn,.rows{grid-column:1}
-  .top{padding-top:16px;padding-bottom:8px;row-gap:2px}
-  .top nav{white-space:normal}
   main.g{row-gap:28px}
   .rows li > a.g{row-gap:0}
   .rail{display:none}
