@@ -12,9 +12,9 @@ const SITE = {
   arena: 'https://www.are.na/a-acevedo',
   about: [
     // the approved bio goes here, one paragraph per line
-    'A repository of texts, writing and images: a place to research.'
+    'Tracing how thought takes form: in text and image, concept and building, figure and place, and the forces running through them.'
   ],
-  request: ''   // an optional gray line under the bio
+  request: 'A project by Alan Acevedo.'   // an optional gray line under the bio
 };
 const PROJECTS = [
   {title: 'Photographs', kind: 'Zine', date: 'December 2026', text: 'A selection of photographs, printed.'},
