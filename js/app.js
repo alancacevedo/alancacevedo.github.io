@@ -221,7 +221,7 @@ function pRoom(sel, bare) {
     let es = base();
     if (q) es = es.filter(e => norm([e.title, e.author, e.year, e.concepts.join(' ')].join(' ')).includes(q));
     // a shelf's concept, in gray, where its shelf begins
-    rows.innerHTML = es.map((e, i) => `${i === 0 || e.shelf !== es[i - 1].shelf ? `<li class="sh" aria-hidden="true"><span></span><span>${esc(e.shelf)}</span></li>` : ''}<li><a href="${href(e.at)}"><span class="num">${esc(e.no)}</span><span>${cite(e)}${e.link ? '<span class="gray"> ↗</span>' : ''}</span></a></li>`).join('')
+    rows.innerHTML = es.map((e, i) => `${i === 0 || e.shelf !== es[i - 1].shelf ? `<li class="sh" aria-hidden="true"><span></span><span>${esc(e.shelf)}</span></li>` : ''}<li><a href="${href(e.at)}"${e.image ? ` data-img="${esc(e.image)}"` : ''}><span class="num">${esc(e.no)}</span><span>${cite(e)}${e.link ? '<span class="gray"> ↗</span>' : ''}</span></a></li>`).join('')
       || '<li class="gray">Nothing shares all of these yet.</li>';
     state.innerHTML = sel.length ? `${es.length} ${es.length === 1 ? 'text shares' : 'texts share'} ${sel.map(esc).join(' and ')}, <a class="u" href="${href('library')}">clear</a>` : `${es.length} of ${L.items.length}`;
     if (q && !sel.length) { P.classList.add('lit'); links.forEach(a => a.classList.toggle('near', norm(a.dataset.c).includes(q))); }
@@ -230,6 +230,11 @@ function pRoom(sel, bare) {
   if (matchMedia('(hover:hover)').matches) {
     P.addEventListener('mouseover', ev => { const a = ev.target.closest('a'); if (!a) return; const c = a.dataset.c; paint(base().filter(e => e.concepts.includes(c)), true); links.forEach(x => x.classList.toggle('pt', x === a)); });
     P.addEventListener('mouseleave', () => { links.forEach(x => x.classList.remove('pt')); show(); });
+    /* PREVIEWS: pointing at a text that has one shows a page from it, at the right edge */
+    const peek = document.createElement('figure'); peek.className = 'peek'; peek.setAttribute('aria-hidden', 'true'); app.querySelector('main').appendChild(peek);
+    rows.addEventListener('mouseover', ev => { const a = ev.target.closest('a[data-img]'); if (!a) { peek.classList.remove('on'); return; }
+      const src = (PATH ? '/' : '') + 'previews/' + a.dataset.img; if (peek.dataset.src !== src) { peek.dataset.src = src; peek.innerHTML = `<img src="${src}" alt="">`; } peek.classList.add('on'); });
+    rows.addEventListener('mouseleave', () => peek.classList.remove('on'));
   }
   find.value = (MEMO[where()] || {}).q || '';
   find.addEventListener('input', () => { MEMO[where()] = {...MEMO[where()], q: find.value}; show(); });
@@ -250,6 +255,7 @@ function pEntry(e) {
   page('library');
   app.innerHTML = header('library') + `<main class="pg entry">
     <p class="back"><a href="#" data-back>Back</a></p>
+    ${e.image ? `<figure class="pv"><img src="${(PATH ? '/' : '') + 'previews/' + esc(e.image)}" alt="A page from ${esc(e.title)}" onerror="this.parentNode.remove()"></figure>` : ''}
     <h1>${title}</h1>
     ${e.author || e.year ? `<p class="gray">${[e.author, e.year].filter(Boolean).map(esc).join(', ')}</p>` : ''}
     <dl class="record gap">${[['No.', esc(e.no)], ['Type', esc(kind(e))], ['Place', esc(e.place)], ['Borrowed', esc(e.borrowed)], ['Read', e.link ? ext(e.link) : '']].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
