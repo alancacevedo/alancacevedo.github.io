@@ -101,7 +101,7 @@ no,type,title,author,year,place,visited,borrowed,chapter,terms,status,note,link
 0.100,book,The Signifying Monkey,Henry Louis Gates Jr.,1988,,,,Princeton,"language, blackness",,,
 0.101,book,Lectures on the Philosophy of World History,G. W. F. Hegel,,,,,Princeton,"history, philosophy",,,
 0.102,book,Phenomenology of Spirit,G. W. F. Hegel,1807,,,,Texas A&M,philosophy,,,
-0.103,text,A Report to an Academy,Franz Kafka,1917,,,,Princeton,fiction,,,
+0.103,text,A Report to an Academy,Franz Kafka,1917,,,,Princeton,fiction,,,https://wordswithoutborders.org/article/a-report-to-an-academy
 0.104,book,Against Architecture: The Writings of Georges Bataille,Denis Hollier,1974,,,,Princeton,philosophy,,,
 0.105,text,Semiotics and Architecture,Diana Agrest and Mario Gandelsonas,1973,,,,Princeton,"semiotics, language",,,
 0.106,book,Course in General Linguistics,Ferdinand de Saussure,1916,,,,Princeton,"language, semiotics",,,
@@ -372,7 +372,7 @@ no,type,title,author,year,place,visited,borrowed,chapter,terms,status,note,link
 0.377,book,Programs and Manifestoes on 20th-Century Architecture,Ulrich Conrads (ed.),1964,,,,Texas A&M,"manifesto, modernism",,,
 0.378,book,Architecture after Modernism,Diane Ghirardo,1996,,,,Texas A&M,"postmodernism, history",,,
 0.379,book,Towards a New Architecture,Le Corbusier,1923,,,,Texas A&M,"manifesto, modernism",,,
-0.380,text,Ornament and Crime,Adolf Loos,1908,Vienna,,,Texas A&M,"manifesto, surface",,,
+0.380,text,Ornament and Crime,Adolf Loos,1908,Vienna,,,Texas A&M,"manifesto, surface",,,https://doi.org/10.11588/diglit.31770.116
 0.381,book,An Introduction to Architectural Theory: 1968 to the Present,Harry Francis Mallgrave and David Goodman,2011,,,,Texas A&M,"theory, history",,,
 0.382,book,The Architecture Reader: Essential Writings from Vitruvius to the Present,A. Krista Sykes (ed.),2007,,,,Texas A&M,"theory, writing",,,
 0.383,book,From Bauhaus to Our House,Tom Wolfe,1981,,,,Texas A&M,"modernism, criticism",,,
@@ -419,8 +419,8 @@ no,type,title,author,year,place,visited,borrowed,chapter,terms,status,note,link
 0.424,book,Art Since 1900,"Hal Foster, Rosalind Krauss, Yve-Alain Bois and Benjamin H. D. Buchloh",2004,,,,Texas A&M,"art, history",,,
 0.425,book,Art in Theory 1900–2000,Charles Harrison and Paul Wood (eds.),1992,,,,Texas A&M,"art, theory, writing",,,
 0.426,text,Concerning the Spiritual in Art,Wassily Kandinsky,1911,,,,Texas A&M,"art, painting, spirit",,,https://www.gutenberg.org/ebooks/5321
-0.427,text,The Foundation and Manifesto of Futurism,Filippo Tommaso Marinetti,1909,,,,Texas A&M,"manifesto, movement, art",,,
-0.428,text,Dada Manifesto 1918,Tristan Tzara,1918,,,,Texas A&M,"manifesto, art",,,
+0.427,text,The Foundation and Manifesto of Futurism,Filippo Tommaso Marinetti,1909,,,,Texas A&M,"manifesto, movement, art",,,https://www.gutenberg.org/ebooks/28144
+0.428,text,Dada Manifesto 1918,Tristan Tzara,1918,,,,Texas A&M,"manifesto, art",,,https://www.monoskop.org/images/3/3b/Dada_3_Dec_1918.pdf
 0.429,text,Manifesto of Surrealism,André Breton,1924,Paris,,,Texas A&M,"manifesto, art, dreams",,,
 0.430,text,Towards a Newer Laocoon,Clement Greenberg,1940,,,,Texas A&M,"painting, criticism",,,
 0.431,text,The American Action Painters,Harold Rosenberg,1952,New York,,,Texas A&M,"painting, body, criticism",,,
@@ -436,7 +436,7 @@ no,type,title,author,year,place,visited,borrowed,chapter,terms,status,note,link
 0.441,text,The Originality of the Avant-Garde,Rosalind Krauss,1981,,,,Texas A&M,"art, grid, criticism",,,
 0.442,text,The Arts and the Mass Media,Lawrence Alloway,1958,London,,,Texas A&M,"art, media",,,
 0.443,exhibition,This Is Tomorrow,Independent Group,1956,London,,,Texas A&M,"exhibition, art, media",,,
-0.444,text,Interview with Gene Swenson,Andy Warhol,1963,New York,,,Texas A&M,"art, image, conversation",,,
+0.444,text,Interview with Gene Swenson,Andy Warhol,1963,New York,,,Texas A&M,"art, image, conversation",,,https://repository.si.edu/items/fde03289-cf45-4c1d-9198-afda2ad97341
 0.445,text,Nature and Culture,Peter Halley,1983,,,,Texas A&M,"art, painting",,,
 0.446,text,'Taking' Pictures,Barbara Kruger,1982,,,,Texas A&M,"photography, image, art",,,
 0.447,book,The Architect's Studio Companion: Rules of Thumb for Preliminary Design,Edward Allen and Joseph Iano,1989,,,,Texas A&M,"structure, building",,,
