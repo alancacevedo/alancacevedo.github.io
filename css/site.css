@@ -141,3 +141,8 @@ sup.fn{color:var(--k);margin-left:.1em}
   .peek img{display:block;width:100%;height:auto;max-height:calc(100vh - 160px);object-fit:contain;object-position:top right}
 }
 @media (max-width:760px){.pv img{max-height:56vh}}
+
+/* underlines: one rule for links and the Contact button, drawn by the text itself so they sit on the same line */
+.u,.ext,.reach .open{border-bottom:0;text-decoration:underline;text-decoration-color:var(--g2);text-decoration-thickness:1px;text-underline-offset:.24em}
+.u:hover,.ext:hover,.reach .open:hover,.reach .open[aria-expanded="true"]{text-decoration-color:var(--k);color:var(--k)}
+.reach .open{line-height:inherit;vertical-align:baseline}
