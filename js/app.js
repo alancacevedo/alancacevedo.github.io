@@ -159,7 +159,7 @@ function notes(text, list) {
   return esc(text).replace(/\[\[(.+?)\]\]/g, (m, n) => { list.push(n); return `<sup class="fn">${list.length}</sup>`; });
 }
 const margin = list => list.length ? `<ol class="fns">${list.map((n, i) => `<li><sup class="fn">${i + 1}</sup>${n}</li>`).join('')}</ol>` : '';
-const ext = url => `<a class="ext" href="${esc(url)}" target="_blank" rel="noopener">${esc(url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])} ↗</a>`;
+const ext = url => `<a class="ext" href="${esc(url)}" target="_blank" rel="noopener">${esc(url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])} ↗︎</a>`;
 // the catalogue numbers, all of them, down the right edge; the ones in play are black
 const rail = () => `<nav class="rail" aria-label="Catalogue numbers">${LIB.items.map(e => `<a href="${href(e.no)}" data-no="${e.no}" title="${esc(e.title)}">${e.no.slice(2)}</a>`).join('')}</nav>`;
 function railOn(nos, here) {
@@ -221,7 +221,7 @@ function pRoom(sel, bare) {
     let es = base();
     if (q) es = es.filter(e => norm([e.title, e.author, e.year, e.concepts.join(' ')].join(' ')).includes(q));
     // a shelf's concept, in gray, where its shelf begins
-    rows.innerHTML = es.map((e, i) => `${i === 0 || e.shelf !== es[i - 1].shelf ? `<li class="sh" aria-hidden="true"><span></span><span>${esc(e.shelf)}</span></li>` : ''}<li><a href="${href(e.at)}"${e.image ? ` data-img="${esc(e.image)}"` : ''}><span class="num">${esc(e.no)}</span><span>${cite(e)}${e.link ? '<span class="gray"> ↗</span>' : ''}</span></a></li>`).join('')
+    rows.innerHTML = es.map((e, i) => `${i === 0 || e.shelf !== es[i - 1].shelf ? `<li class="sh" aria-hidden="true"><span></span><span>${esc(e.shelf)}</span></li>` : ''}<li><a href="${href(e.at)}"${e.image ? ` data-img="${esc(e.image)}"` : ''}><span class="num">${esc(e.no)}</span><span>${cite(e)}${e.link ? '<span class="gray"> ↗︎</span>' : ''}</span></a></li>`).join('')
       || '<li class="gray">Nothing shares all of these yet.</li>';
     state.innerHTML = sel.length ? `${es.length} ${es.length === 1 ? 'text shares' : 'texts share'} ${sel.map(esc).join(' and ')}, <a class="u" href="${href('library')}">clear</a>` : `${es.length} of ${L.items.length}`;
     if (q && !sel.length) { P.classList.add('lit'); links.forEach(a => a.classList.toggle('near', norm(a.dataset.c).includes(q))); }
