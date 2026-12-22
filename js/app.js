@@ -12,7 +12,7 @@ const SITE = {
   arena: 'https://www.are.na/a-acevedo',
   about: [
     // the approved bio goes here, one paragraph per line
-    'Alan Acevedo works in New York as a designer.'
+    'A repository of texts, writing and images: a place to research.'
   ],
   request: ''   // an optional gray line under the bio
 };
