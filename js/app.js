@@ -24,7 +24,14 @@ const PROJECTS = [
 const NAV = [['projects', 'Projects'], ['library', 'Reading Room'], ['darkroom', 'Darkroom'], ['about', 'About']];
 /* THE DARKROOM holds film photographs, one frame at a time. Add a frame like this:
    {file: 'darkroom/001.jpg', no: '001', date: 'March 2026', caption: ''}  (put the image in a folder named darkroom) */
-const FRAMES = [];
+const FRAMES = [
+  {file: 'darkroom/261222_skyscraper.jpg', no: '001', date: 'Fall 2022', caption: 'Skyscraper'},
+  {file: 'darkroom/261222_light-rail.jpg', no: '002', date: 'Fall 2022', caption: 'Light rail'},
+  {file: 'darkroom/261222_postcard.jpg', no: '003', date: 'Fall 2022', caption: 'Postcard'},
+  {file: 'darkroom/261222_covered-in-rain.jpg', no: '004', date: 'Fall 2022', caption: 'Covered in rain'},
+  {file: 'darkroom/261222_pond.jpg', no: '005', date: 'Fall 2022', caption: 'Pond'},
+  {file: 'darkroom/261222_roll-3.jpg', no: '006', date: 'Fall 2022', caption: 'Untitled'}
+];
 
 /* THE READING ROOM is built from library.csv. It holds texts and what the texts studied
    (books, essays, buildings, films, periodicals, projects) and is entered by concept only. */
