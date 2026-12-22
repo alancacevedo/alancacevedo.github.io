@@ -209,7 +209,7 @@ function pEntry(e) {
   app.innerHTML = header('library') + rail() + `<main class="g entry">
     <section class="l">
       <p class="back"><a href="#" data-back>Back</a></p>
-      ${record([['No.', esc(e.no)], ['Type', esc(kind(e))], ['Year', esc(e.year)], ['Status', /reading/i.test(e.status || '') ? 'Reading now' : ''], ['Borrowed', esc(e.borrowed)], ['Read', e.link ? ext(e.link) : '']])}
+      ${record([['No.', esc(e.no)], ['Type', esc(kind(e))], ['Year', esc(e.year)], ['Status', /reading/i.test(e.status || '') ? 'Reading now' : esc(cap(e.status || ''))], ['Borrowed', esc(e.borrowed)], ['Read', e.link ? ext(e.link) : '']])}
     </section>
     <section class="m">
       <h1><span class="hl">${esc(e.title)}</span>${mark}</h1>
