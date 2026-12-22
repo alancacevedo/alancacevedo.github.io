@@ -20,24 +20,12 @@ const PROJECTS = [
   {title: 'Photographs', kind: 'Zine', date: 'December 2026', text: 'A selection of photographs, printed.'},
   {title: 'Dreams', kind: 'Zine', date: 'December 2026', text: "A selection of this year's dreams, written down."}
 ];
-// the rooms, listed down the left edge: the workroom, the reading room, the darkroom, then who and how to reach
 /* CLOSED: while the site is being updated, set to true and every page on aaaeeo.com shows one line, "Updating."
    The preview is never closed. Set back to false when the update is done. */
-const CLOSED = true;
-const NAV = [['workroom', 'Workroom'], ['library', 'Reading Room'], ['darkroom', 'Darkroom'], ['about', 'About']];
-/* THE DARKROOM holds film photographs, one frame at a time. Add a frame like this:
-   {file: 'darkroom/001.jpg', no: '001', date: 'March 2026', caption: ''}  (put the image in a folder named darkroom) */
-const FRAMES = [
-  {file: 'darkroom/261222_skyscraper.jpg', no: '001', date: 'Fall 2022', caption: 'Skyscraper'},
-  {file: 'darkroom/261222_light-rail.jpg', no: '002', date: 'Fall 2022', caption: 'Light rail'},
-  {file: 'darkroom/261222_postcard.jpg', no: '003', date: 'Fall 2022', caption: 'Postcard'},
-  {file: 'darkroom/261222_covered-in-rain.jpg', no: '004', date: 'Fall 2022', caption: 'Covered in rain'},
-  {file: 'darkroom/261222_pond.jpg', no: '005', date: 'Fall 2022', caption: 'Pond'},
-  {file: 'darkroom/261222_roll-3.jpg', no: '006', date: 'Fall 2022', caption: 'Untitled'}
-];
-
-/* THE READING ROOM is built from library.csv. It holds texts and what the texts studied
-   (books, essays, buildings, films, periodicals, projects) and is entered by concept only. */
+const CLOSED = false;
+// what the + opens: the reading room first, then the workroom, then who and how to reach
+const NAV = [['library', 'Reading Room'], ['workroom', 'Workroom'], ['about', 'About']];
+const FRAMES = [];   // photographs are left out for now
 const INTRO = '';   // an optional line at the top of the Reading Room; leave empty for none
 // entries of these types stay in library.csv but are not shown (people, not texts or works)
 const HIDE_TYPES = ['practice', 'artist'];
@@ -65,6 +53,7 @@ function current() {
   if (h === 'home') return '';
   if (/^\d-\d{3}$/.test(h)) return h.replace('-', '.');
   if (h.startsWith('library-terms-')) return 'library/terms/' + h.slice(14);
+  if (h.startsWith('shelf-')) return 'shelf/' + h.slice(6);
   if (h.startsWith('library-')) return 'library';
   return h;
 }
@@ -116,6 +105,16 @@ function load() {
         concepts: all.filter(x => !PLACES.includes(x) && !FORMS.includes(x) && !STATUS.includes(x) && x !== type),
         forms: all.filter(x => FORMS.includes(x) && x !== type)};
     });
+    /* THE ORDER: shelves by concept. Each entry stands on the shelf of its first concept (the first term in
+       library.csv); shelves run a to z, like the concepts above; on a shelf, oldest first, undated last; entries without a concept stand at the very end.
+       The number is the place on the shelves, worked out at every visit, so a new entry takes its place
+       among its neighbours instead of going to the end. The address comes from the title, so it never moves. */
+    const yr = e => { const m = String(e.year || '').match(/(\d{3,4})/); return m ? (/BCE/.test(e.year) ? -+m[1] : +m[1]) : Infinity; };
+    for (const e of items) e.shelf = e.concepts[0] || '';
+    items.sort((a, b) => (!a.shelf - !b.shelf) || a.shelf.localeCompare(b.shelf) || yr(a) - yr(b) || a.title.localeCompare(b.title));
+    items.forEach((e, i) => { e.id = e.no; e.no = '0.' + String(i + 1).padStart(3, '0'); });
+    const seen = new Map(); for (const e of items) { const k = slug(e.title); seen.set(k, (seen.get(k) || 0) + 1); }
+    for (const e of items) e.at = 'shelf/' + (seen.get(slug(e.title)) > 1 && e.author ? slug(e.title + ' ' + e.author) : slug(e.title));
     const by = new Map();                     // concept → entries
     for (const e of items) for (const c of e.concepts) { if (!by.has(c)) by.set(c, []); by.get(c).push(e); }
     const co = new Map([...by.keys()].map(c => [c, new Map()]));   // concept → concept → texts in common
@@ -130,10 +129,26 @@ function load() {
    a middle column for the matter, a right column for what it touches.
    One size of type. Black bars mark where you are. Small raised numbers count things.
    ===================================================================== */
-const counts = () => ({workroom: PROJECTS.length, library: LIB ? LIB.items.length : '', darkroom: FRAMES.length});
-// the rooms, stacked down the left edge; no name above them. The doorway (home) is the way out.
-const header = active => { const n = counts(); return `<header class="side"><nav aria-label="Rooms">${NAV.map(([r, t]) => `<a href="${href(r)}"${r === active ? ' aria-current="page"' : ''}><span>${t}</span>${n[r] !== undefined && n[r] !== '' ? `<sup>${n[r]}</sup>` : ''}</a>`).join('')}</nav><a class="out" href="${href('')}" aria-label="Back to the door" title="The door"></a></header>`; };
-const page = name => { document.body.className = name === 'darkroom' ? 'dark' : name === 'home' ? 'home' : ''; };
+const counts = () => ({workroom: PROJECTS.length, library: LIB ? LIB.items.length : ''});
+// one mark at the top left of every page: + opens the rooms, × closes them
+const header = active => { const n = counts(); return `<header class="top"><button type="button" class="plus" aria-expanded="false" aria-controls="rooms" aria-label="Open the rooms">+</button>
+  <nav id="rooms" aria-label="Rooms" hidden>${NAV.map(([r, t]) => `<a href="${href(r)}"${r === active ? ' aria-current="page"' : ''}>${t}${n[r] !== undefined && n[r] !== '' ? `<sup>${n[r]}</sup>` : ''}</a>`).join('')}</nav></header>`; };
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('.plus'); if (!b) return;
+  const nav = document.getElementById('rooms'), open = nav.hidden;
+  nav.hidden = !open; b.setAttribute('aria-expanded', String(open)); b.textContent = open ? '×' : '+';
+  b.setAttribute('aria-label', open ? 'Close the rooms' : 'Open the rooms');
+});
+addEventListener('keydown', ev => { if (ev.key === 'Escape') { const b = document.querySelector('.plus[aria-expanded="true"]'); if (b) b.click(); } });
+const page = name => { document.body.className = name === 'home' ? 'home' : ''; };
+// a citation: books, films and periodicals in italics, texts in quotation marks, buildings and the rest in roman
+const cite = e => {
+  const t = esc(e.title);
+  const title = ['book', 'film', 'periodical'].includes(e.type) ? `<i>${t}</i>` : e.type === 'text' ? `“${t}”` : t;
+  const rest = [e.author, e.year].filter(Boolean).map(esc).join(', ');
+  return `<span class="t">${title}</span>${rest ? `<span class="gray">, ${rest}</span>` : ''}`;
+};
+const termsHref = list => list.length ? href('library/terms/' + list.map(slug).join('+')) : href('library');
 const kind = e => [cap(e.type), ...e.forms].filter(Boolean).join(', ');
 // a record: the same labelled slots in the same order; an empty slot still shows, as a dash
 const record = pairs => `<dl class="record">${pairs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v || '<span class="c">—</span>'}</dd></div>`).join('')}</dl>`;
@@ -159,85 +174,91 @@ function railOn(nos, here) {
    ===================================================================== */
 // the reading room: every concept in one paragraph, and the catalogue beneath it.
 // Choose a concept and the concepts it shares texts with stay black; the rest fall back.
-function pRoom(key) {
-  const L = LIB, on = key && L.by.has(key) ? key : '';
-  const now = L.items.filter(e => /reading/i.test(e.status || ''));
+/* THE READING ROOM: the concepts, each with how many texts hold it; choose one or several and the texts
+   they share are listed below. Pointing at a concept shows the concepts it shares texts with. */
+function pRoom(sel, bare) {
+  const L = LIB; sel = (sel || []).filter(c => L.by.has(c));
+  const toggle = c => sel.includes(c) ? sel.filter(x => x !== c) : [...sel, c];
   page('library');
-  app.innerHTML = header('library') + rail() + `<main class="g room">
-    <section class="l">
-      ${INTRO ? `<p class="gray">${esc(INTRO)}</p>` : ''}
-      ${now.length ? `<p class="gray${INTRO ? ' gap' : ''}">Reading now</p><ul>${now.map(e => `<li><a href="${href(e.no)}">${sup(e.no)}${esc(e.title)}</a></li>`).join('')}</ul>` : ''}
-      <input class="find gap" type="search" placeholder="Search" aria-label="Search the reading room" autocomplete="off">
+  /* SPACED BY RELATION: on the open field, the space before each concept says how far it is from the one before:
+     neighbours that share texts sit close; those that share nothing stand far apart. */
+  const gapBefore = i => { if (i === 0) return 0; const a = L.concepts[i - 1], b = L.concepts[i];
+    const m = (L.co.get(a).get(b) || 0) / Math.min(L.by.get(a).length, L.by.get(b).length);
+    return m ? +(0.35 + (1 - Math.min(m * 2, 1)) * 1.6).toFixed(2) : +(2.2 + ((a.length * 7 + b.length * 3) % 9) * 0.55).toFixed(2); };
+  // and it rises or sinks a little when it shares nothing with the one before, so the lines do not sit neatly
+  const lift = i => { if (i === 0) return 0; const a = L.concepts[i - 1], b = L.concepts[i]; if (L.co.get(a).get(b)) return 0;
+    const h = [...(a + b)].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 997, 7); return +(((h % 9) - 4) * 0.16).toFixed(2); };
+  app.innerHTML = header('library') + `<main class="pg room${bare === 'spread' ? ' spread' : bare === 'drift' ? ' drift' : ''}">
+    <p class="concepts" aria-label="Concepts">${L.concepts.map((c, i) =>
+      `${bare === 'drift' && i ? ` <span class="gp" style="width:${gapBefore(i)}em"></span>` : ''}<a href="${termsHref(toggle(c))}" data-c="${esc(c)}"${bare === 'drift' ? ` style="top:calc(var(--lf) * ${lift(i)})"` : ''}${sel.includes(c) ? ' class="sel" aria-pressed="true"' : ''}><span>${esc(c)}</span><sup>${L.by.get(c).length}</sup></a>${i < L.concepts.length - 1 ? '<span class="c">, </span>' : ''}`).join('')}</p>
+    ${bare ? '' : `<div class="tools">
+      <input class="find" type="search" placeholder="Search" aria-label="Search the reading room" autocomplete="off">
       <p class="state gray" aria-live="polite"></p>
-    </section>
-    <p class="concepts mn" aria-label="Concepts">${L.concepts.map((c, i) =>
-      `<a href="${href('library/terms/' + slug(c))}" data-c="${esc(c)}"><span>${esc(c)}</span><sup>${L.by.get(c).length}</sup></a>${i < L.concepts.length - 1 ? '<span class="c">, </span>' : ''}`).join('')}</p>
-    <ol class="rows" aria-label="Catalogue"></ol>
+    </div>
+    <ol class="rows" aria-label="Texts"></ol>`}
   </main>`;
-  document.title = (on ? cap(on) + ' — ' : 'Reading Room — ') + SITE.name;
+  document.title = (sel.length ? sel.map(cap).join(', ') + ' — ' : 'Reading Room — ') + SITE.name;
+  if (bare) { const P0 = app.querySelector('.concepts'), ls = [...P0.querySelectorAll('a')];
+    if (matchMedia('(hover:hover)').matches) {
+      P0.addEventListener('mouseover', ev => { const a = ev.target.closest('a'); if (!a) return; P0.classList.add('lit'); const near = L.co.get(a.dataset.c); ls.forEach(x => x.classList.toggle('near', x === a || near.has(x.dataset.c))); });
+      P0.addEventListener('mouseleave', () => { P0.classList.remove('lit'); ls.forEach(x => x.classList.remove('near')); }); }
+    return; }
   const P = app.querySelector('.concepts'), rows = app.querySelector('.rows'), state = app.querySelector('.state'), find = app.querySelector('.find');
   const links = [...P.querySelectorAll('a')];
-  // light a concept: itself and its neighbours stay, the raised number counts what they share
-  // a preview (pointing) only changes colour, so nothing moves under the pointer
-  const light = (c, preview) => {
-    if (!c) { P.classList.remove('lit'); links.forEach(a => { a.className = ''; a.querySelector('sup').textContent = L.by.get(a.dataset.c).length; }); return; }
-    const near = L.co.get(c); P.classList.add('lit');
-    links.forEach(a => { const k = a.dataset.c;
-      a.className = preview ? (k === on ? 'sel' : k === c || near.has(k) ? 'near' : '') : k === c ? 'sel' : near.has(k) ? 'near' : '';
-      if (!preview) a.querySelector('sup').textContent = k === c ? L.by.get(k).length : near.get(k) || ''; });
+  const base = () => sel.reduce((es, c) => es.filter(e => e.concepts.includes(c)), L.items);
+  // the counts answer the choice: with concepts chosen, each count is how many of the chosen texts also hold it
+  const paint = (es, preview) => {
+    if (!sel.length && !preview) { P.classList.remove('lit'); links.forEach(a => { a.querySelector('sup').textContent = L.by.get(a.dataset.c).length; a.classList.remove('near'); }); return; }
+    P.classList.add('lit');
+    const n = new Map(); for (const e of es) for (const c of e.concepts) n.set(c, (n.get(c) || 0) + 1);
+    // pointing only changes colour, so nothing moves under the pointer; choosing also recounts
+    links.forEach(a => { const k = a.dataset.c, v = n.get(k) || 0;
+      a.classList.toggle('near', v > 0 && !sel.includes(k));
+      if (!preview) a.querySelector('sup').textContent = v || ''; });
   };
   const show = () => {
     const q = norm(find.value.trim());
-    let es = on ? L.by.get(on) : L.items;
+    let es = base();
     if (q) es = es.filter(e => norm([e.title, e.author, e.year, e.concepts.join(' ')].join(' ')).includes(q));
-    es = es.slice().sort((a, b) => a.no < b.no ? -1 : 1);
-    rows.innerHTML = `<li class="rows-h" aria-hidden="true"><span class="g"><span class="l rec"><span>No.</span><span>Year</span><span>Type</span></span><span class="mn">Title, author</span></span></li>` + es.map(e => `<li${openable(e) ? ' class="open"' : ''}><a href="${href(e.no)}" class="g">
-        <span class="l rec"><span>${esc(e.no)}</span><span>${esc(e.year)}</span><span>${esc(kind(e))}</span></span>
-        <span class="mn"><span class="t">${esc(e.title)}</span>${e.author ? `<span class="gray">, ${esc(e.author)}</span>` : ''}</span></a></li>`).join('')
-      || '<li class="g"><span class="m gray">Nothing yet.</span></li>';
-    state.innerHTML = (on ? `<span class="hl">${esc(cap(on))}</span> ` : '') + `${es.length} of ${L.items.length}` + (on ? `, <a class="u" href="${href('library')}">all</a>` : '');
-    railOn(on || q ? new Set(es.map(e => e.no)) : null);
-    if (q && !on) { P.classList.add('lit'); links.forEach(a => a.className = norm(a.dataset.c).includes(q) ? 'near' : ''); }
-    else light(on);
+    // a shelf's concept, in gray, where its shelf begins
+    rows.innerHTML = es.map((e, i) => `${i === 0 || e.shelf !== es[i - 1].shelf ? `<li class="sh" aria-hidden="true"><span></span><span>${esc(e.shelf)}</span></li>` : ''}<li><a href="${href(e.at)}"><span class="num">${esc(e.no)}</span><span>${cite(e)}${e.link ? '<span class="gray"> ↗</span>' : ''}</span></a></li>`).join('')
+      || '<li class="gray">Nothing shares all of these yet.</li>';
+    state.innerHTML = sel.length ? `${es.length} ${es.length === 1 ? 'text shares' : 'texts share'} ${sel.map(esc).join(' and ')}, <a class="u" href="${href('library')}">clear</a>` : `${es.length} of ${L.items.length}`;
+    if (q && !sel.length) { P.classList.add('lit'); links.forEach(a => a.classList.toggle('near', norm(a.dataset.c).includes(q))); }
+    else paint(es);
   };
-  // on a computer, pointing at a concept previews its neighbours and its texts; leaving returns to the choice
   if (matchMedia('(hover:hover)').matches) {
-    P.addEventListener('mouseover', ev => { const a = ev.target.closest('a'); if (a) { light(a.dataset.c, true); railOn(new Set(L.by.get(a.dataset.c).map(e => e.no))); } });
-    P.addEventListener('mouseleave', show);
+    P.addEventListener('mouseover', ev => { const a = ev.target.closest('a'); if (!a) return; const c = a.dataset.c; paint(base().filter(e => e.concepts.includes(c)), true); links.forEach(x => x.classList.toggle('pt', x === a)); });
+    P.addEventListener('mouseleave', () => { links.forEach(x => x.classList.remove('pt')); show(); });
   }
   find.value = (MEMO[where()] || {}).q || '';
   find.addEventListener('input', () => { MEMO[where()] = {...MEMO[where()], q: find.value}; show(); });
   show();
 }
 
-// one entry: its record stacked on the left, the text in the middle, what it shares on the right
+
+// one text: its title, its record, its note, its concepts, and the texts it shares them with, and why
 function pEntry(e) {
   const L = LIB;
   const kin = new Map();
   for (const c of e.concepts) for (const o of L.by.get(c) || []) if (o !== e) kin.set(o, [...(kin.get(o) || []), c]);
   const near = [...kin].sort((a, b) => b[1].length - a[1].length || (a[0].no < b[0].no ? -1 : 1)).slice(0, 12);
-  // a plain note becomes the entry's first footnote; a note written with [[ ]] keeps its own text and notes
-  const fn = []; let body = '', mark = '';
+  const fn = []; let body = '';
   if (e.note && /\[\[/.test(e.note)) body = notes(e.note, fn);
-  else if (e.note) { fn.push(esc(e.note)); mark = '<sup class="fn">1</sup>'; }
+  else if (e.note) body = esc(e.note);
+  const t = esc(e.title), title = ['book', 'film', 'periodical'].includes(e.type) ? `<i>${t}</i>` : e.type === 'text' ? `“${t}”` : t;
   page('library');
-  app.innerHTML = header('library') + rail() + `<main class="g entry">
-    <section class="l">
-      <p class="back"><a href="#" data-back>Back</a></p>
-      ${record([['No.', esc(e.no)], ['Type', esc(kind(e))], ['Year', esc(e.year)], ['Borrowed', esc(e.borrowed)], ['Read', e.link ? ext(e.link) : '']])}
-    </section>
-    <section class="m">
-      ${IMAGES[e.no] ? `<figure class="ref"><img src="${(PATH ? '/' : '') + esc(IMAGES[e.no].file)}" alt="${esc(e.title)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption class="gray">Image: ${esc(IMAGES[e.no].credit || e.author || 'research archive')}</figcaption></figure>` : ''}
-      <h1><span class="hl">${esc(e.title)}</span>${mark}</h1>
-      ${e.author ? `<p class="gray">${esc(e.author)}</p>` : ''}
-      ${body ? `<p class="note gap">${body}</p>` : ''}
-      <p class="gap">${e.concepts.map(c => `<a href="${href('library/terms/' + slug(c))}">${esc(c)}<sup>${L.by.get(c).length}</sup></a>`).join('<span class="c">, </span>')}</p>
-    </section>
-    <section class="n">${margin(fn)}${near.length ? `<p class="gray${fn.length ? ' gap' : ''}">Shares concepts with</p><ol class="kin">${near.map(([o, cs]) =>
-      `<li${openable(o) ? ' class="open"' : ''}><a href="${href(o.no)}">${sup(o.no)}${esc(o.title)}</a><span class="gray">, ${esc(cs.join(', '))}</span></li>`).join('')}</ol>` : ''}</section>
+  app.innerHTML = header('library') + `<main class="pg entry">
+    <p class="back"><a href="#" data-back>Back</a></p>
+    <h1>${title}</h1>
+    ${e.author || e.year ? `<p class="gray">${[e.author, e.year].filter(Boolean).map(esc).join(', ')}</p>` : ''}
+    <dl class="record gap">${[['No.', esc(e.no)], ['Type', esc(kind(e))], ['Place', esc(e.place)], ['Borrowed', esc(e.borrowed)], ['Read', e.link ? ext(e.link) : '']].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    ${body ? `<p class="note gap">${body}</p>${margin(fn)}` : ''}
+    <p class="concepts gap">${e.concepts.map(c => `<a href="${termsHref([c])}">${esc(c)}<sup>${L.by.get(c).length}</sup></a>`).join('<span class="c">, </span>')}</p>
+    ${near.length ? `<p class="gray gap">Shares concepts with</p><ol class="kin">${near.map(([o, cs]) =>
+      `<li><a href="${href(o.at)}"><span class="num">${esc(o.no)}</span><span>${cite({...o, author: '', year: ''})}<span class="gray">, through ${esc(cs.join(', '))}</span></span></a></li>`).join('')}</ol>` : ''}
   </main>`;
   document.title = e.title + ' — ' + SITE.name;
-  railOn(new Set(near.map(([o]) => o.no)), e.no);
 }
 
 // the darkroom: film photographs on black, one frame at a time
@@ -259,12 +280,26 @@ function pDark() {
 
 /* THE ENTRANCE: a doorway on the white page and, through it, a sliver of one Darkroom frame,
    a different one each visit. Stepping through opens that frame in the Darkroom. */
+/* THE ENTRANCE: one doorway on the white page, and through it a sliver of the reading room's concepts.
+   Stepping through opens the reading room. */
 let DOOR = null;
+/* THE ARRIVAL: 'drift' (chosen) the concepts alone, spaced by how related they are; the list and search come
+   once a concept is chosen. Other arrivals that were tried: 'pair', 'shelf', 'all', 'index', 'field'. */
+let HOME = 'drift';
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function pHomeAt(v) {
+  const L = LIB, big = L.concepts.filter(c => L.by.get(c).length >= 4);
+  if (v === 'pair') { let a, b; for (let k = 0; k < 50 && !b; k++) { a = pick(big); const n = [...L.co.get(a)].filter(([c, m]) => m >= 2).map(([c]) => c); b = n.length ? pick(n) : null; } return pRoom(b ? [a, b] : [a]); }
+  if (v === 'shelf') return pRoom([pick(big)]);
+  if (v === 'index') return pRoom([], true);
+  if (v === 'field') return pRoom([], 'spread');
+  if (v === 'drift') return pRoom([], 'drift');
+  return pRoom([]);
+}
 function pHome() {
   page('home');
-  const i = Math.floor(Math.random() * FRAMES.length), f = FRAMES[i];
-  app.innerHTML = `<main class="home"><a class="door" href="${href('darkroom')}" aria-label="Enter">${f ? `<img src="${(PATH ? '/' : '') + esc(f.file)}" alt="">` : ''}</a></main>`;
-  app.querySelector('.door').addEventListener('click', () => { DOOR = i; });
+  const L = LIB, words = L ? L.concepts.map(c => `${esc(c)}<sup>${L.by.get(c).length}</sup>`).join(', ') : '';
+  app.innerHTML = `<main class="home"><a class="door" href="${href('library')}" aria-label="Enter the reading room"><span class="through" aria-hidden="true">${words}</span></a></main>`;
   document.title = SITE.name;
 }
 // about holds the bio; Contact beneath it opens a small form in place
@@ -323,7 +358,6 @@ function render() {
   if (!back) MEMO[key] = {};
   shown = ''; count(r);
   const settle = () => { shown = key; const y = back && MEMO[key] ? MEMO[key].y || 0 : 0; scrollTo(0, y); requestAnimationFrame(() => scrollTo(0, y)); };
-  if (r === '') { pHome(); return settle(); }
   return load().then(L => { route(r, L); settle(); });
 }
 function route(r, L) {
@@ -331,10 +365,12 @@ function route(r, L) {
     if (r === 'about') return pAbout();
     if (r === 'contact') return pContact();
     if (r === 'workroom' || r === 'projects') return pProjects();
-    if (r === 'darkroom') return pDark();
-    if (/^\d\.\d{3}$/.test(r)) { const e = L.items.find(x => x.no === r); return e ? pEntry(e) : pRoom(''); }
-    if (r === 'library' || r.startsWith('library/')) { const m = r.match(/^library\/terms\/(.+)$/); return pRoom(m ? L.concepts.find(c => slug(c) === m[1]) || '' : ''); }
-    page(''); app.innerHTML = header('') + `<main class="g"><section class="m"><p class="gray">Nothing here.</p></section></main>`;
+    if (r === '' || r.startsWith('home-')) return pHomeAt(r.slice(5) || HOME);
+    if (r === 'darkroom') return pRoom([]);
+    if (/^\d\.\d{3}$/.test(r)) { const e = L.items.find(x => x.no === r); return e ? pEntry(e) : pRoom([]); }   // old addresses still open
+    if (r.startsWith('shelf/')) { const e = L.items.find(x => x.at === r); return e ? pEntry(e) : pRoom([]); }
+    if (r === 'library' || r.startsWith('library/')) { const m = r.match(/^library\/terms\/(.+)$/); return pRoom(m ? m[1].split('+').map(k => L.concepts.find(c => slug(c) === k)).filter(Boolean) : []); }
+    page(''); app.innerHTML = header('') + `<main class="pg"><p class="gray">Nothing here.</p></main>`;
   }
 }
 render();
