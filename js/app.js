@@ -21,6 +21,9 @@ const PROJECTS = [
   {title: 'Dreams', kind: 'Zine', date: 'December 2026', text: "A selection of this year's dreams, written down."}
 ];
 // the rooms, listed down the left edge: the workroom, the reading room, the darkroom, then who and how to reach
+/* CLOSED: while the site is being updated, set to true and every page on aaaeeo.com shows one line, "Updating."
+   The preview is never closed. Set back to false when the update is done. */
+const CLOSED = true;
 const NAV = [['workroom', 'Workroom'], ['library', 'Reading Room'], ['darkroom', 'Darkroom'], ['about', 'About']];
 /* THE DARKROOM holds film photographs, one frame at a time. Add a frame like this:
    {file: 'darkroom/001.jpg', no: '001', date: 'March 2026', caption: ''}  (put the image in a folder named darkroom) */
@@ -315,6 +318,7 @@ function count(r) {
   if (window.goatcounter.count) window.goatcounter.count({path: '/' + r});
 }
 function render() {
+  if (CLOSED && PATH) { page(''); app.innerHTML = '<main class="home"><p class="gray">Updating.</p></main>'; document.title = SITE.name; return; }
   const r = current(), key = where(), back = !fresh; fresh = false;
   if (!back) MEMO[key] = {};
   shown = ''; count(r);
