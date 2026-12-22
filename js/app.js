@@ -20,8 +20,8 @@ const PROJECTS = [
   {title: 'Photographs', kind: 'Zine', date: 'December 2026', text: 'A selection of photographs, printed.'},
   {title: 'Dreams', kind: 'Zine', date: 'December 2026', text: "A selection of this year's dreams, written down."}
 ];
-// the work first, then the reading room and the darkroom, then who and how to reach (the order most architects' sites keep)
-const NAV = [['projects', 'Projects'], ['library', 'Reading Room'], ['darkroom', 'Darkroom'], ['about', 'About']];
+// the rooms, listed down the left edge: the workroom, the reading room, the darkroom, then who and how to reach
+const NAV = [['workroom', 'Workroom'], ['library', 'Reading Room'], ['darkroom', 'Darkroom'], ['about', 'About']];
 /* THE DARKROOM holds film photographs, one frame at a time. Add a frame like this:
    {file: 'darkroom/001.jpg', no: '001', date: 'March 2026', caption: ''}  (put the image in a folder named darkroom) */
 const FRAMES = [
@@ -38,6 +38,33 @@ const FRAMES = [
 const INTRO = '';   // an optional line at the top of the Reading Room; leave empty for none
 // entries of these types stay in library.csv but are not shown (people, not texts or works)
 const HIDE_TYPES = ['practice', 'artist'];
+/* IMAGES: a reference image for an entry, by its number. Put the file in images/ and add a line:
+   '0.218': {file: 'images/261222_0.218.jpg', credit: 'ArchEyes'}   (credit is who made or published the image)
+   An entry with an image or a link can be opened: it reads black in the catalogue; the rest stay gray. */
+const IMAGES = {
+  '0.066': {file: 'images/261222_0.066.jpg'},
+  '0.067': {file: 'images/261222_0.067.jpg'},
+  '0.068': {file: 'images/261222_0.068.jpg'},
+  '0.195': {file: 'images/261222_0.195.jpg'},
+  '0.197': {file: 'images/261222_0.197.jpg'},
+  '0.203': {file: 'images/261222_0.203.jpg'},
+  '0.216': {file: 'images/261222_0.216.jpg', credit: 'Ottavio Bertotti Scamozzi, section, 1776'},
+  '0.217': {file: 'images/261222_0.217.jpg'},
+  '0.218': {file: 'images/261222_0.218.jpg', credit: 'ArchEyes'},
+  '0.219': {file: 'images/261222_0.219.jpg'},
+  '0.220': {file: 'images/261222_0.220.jpg'},
+  '0.221': {file: 'images/261222_0.221.jpg', credit: 'Metalocus'},
+  '0.222': {file: 'images/261222_0.222.jpg'},
+  '0.225': {file: 'images/261222_0.225.jpg', credit: 'Brandlhuber+ Emde, Schneider'},
+  '0.227': {file: 'images/261222_0.227.jpg'},
+  '0.228': {file: 'images/261222_0.228.jpg', credit: 'Wikimedia Commons'},
+  '0.230': {file: 'images/261222_0.230.jpg', credit: 'Wikimedia Commons'},
+  '0.232': {file: 'images/261222_0.232.jpg'},
+  '0.233': {file: 'images/261222_0.233.jpg'},
+  '0.254': {file: 'images/261222_0.254.jpg'},
+  '0.293': {file: 'images/261222_0.293.jpg'}
+};
+const openable = e => !!(e.link || IMAGES[e.no]);
 // terms that are not concepts. Places are left out; forms of writing are shown with the type instead.
 const PLACES = ['america', 'japan', 'mexico', 'brazil'];
 const FORMS = ['monograph', 'magazine', 'manifesto', 'conversation', 'exhibition'];
@@ -122,10 +149,10 @@ function load() {
    a middle column for the matter, a right column for what it touches.
    One size of type. Black bars mark where you are. Small raised numbers count things.
    ===================================================================== */
-const counts = () => ({projects: PROJECTS.length, library: LIB ? LIB.items.length : '', darkroom: FRAMES.length});
-const header = active => { const n = counts(); return `<header class="top g"><a class="l" href="${href('')}">${esc(SITE.name)}</a>
-  <nav class="mn">${NAV.map(([r, t]) => `<a href="${href(r)}"${r === active ? ' aria-current="page"' : ''}><span>${t}</span>${n[r] !== undefined && n[r] !== '' ? `<sup>${n[r]}</sup>` : ''}</a>`).join('<span class="c">, </span>')}</nav></header>`; };
-const page = name => { document.body.className = name === 'darkroom' ? 'dark' : ''; };
+const counts = () => ({workroom: PROJECTS.length, library: LIB ? LIB.items.length : '', darkroom: FRAMES.length});
+// the rooms, stacked down the left edge; no name above them. The doorway (home) is the way out.
+const header = active => { const n = counts(); return `<header class="side"><nav aria-label="Rooms">${NAV.map(([r, t]) => `<a href="${href(r)}"${r === active ? ' aria-current="page"' : ''}><span>${t}</span>${n[r] !== undefined && n[r] !== '' ? `<sup>${n[r]}</sup>` : ''}</a>`).join('')}</nav><a class="out" href="${href('')}" aria-label="Back to the door" title="The door"></a></header>`; };
+const page = name => { document.body.className = name === 'darkroom' ? 'dark' : name === 'home' ? 'home' : ''; };
 const kind = e => [cap(e.type), ...e.forms].filter(Boolean).join(', ');
 // a record: the same labelled slots in the same order; an empty slot still shows, as a dash
 const record = pairs => `<dl class="record">${pairs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v || '<span class="c">—</span>'}</dd></div>`).join('')}</dl>`;
@@ -183,7 +210,7 @@ function pRoom(key) {
     let es = on ? L.by.get(on) : L.items;
     if (q) es = es.filter(e => norm([e.title, e.author, e.year, e.concepts.join(' ')].join(' ')).includes(q));
     es = es.slice().sort((a, b) => a.no < b.no ? -1 : 1);
-    rows.innerHTML = `<li class="rows-h" aria-hidden="true"><span class="g"><span class="l rec"><span>No.</span><span>Year</span><span>Type</span></span><span class="mn">Title, author</span></span></li>` + es.map(e => `<li><a href="${href(e.no)}" class="g">
+    rows.innerHTML = `<li class="rows-h" aria-hidden="true"><span class="g"><span class="l rec"><span>No.</span><span>Year</span><span>Type</span></span><span class="mn">Title, author</span></span></li>` + es.map(e => `<li${openable(e) ? ' class="open"' : ''}><a href="${href(e.no)}" class="g">
         <span class="l rec"><span>${esc(e.no)}</span><span>${esc(e.year)}</span><span>${esc(kind(e))}</span></span>
         <span class="mn"><span class="t">${esc(e.title)}</span>${e.author ? `<span class="gray">, ${esc(e.author)}</span>` : ''}</span></a></li>`).join('')
       || '<li class="g"><span class="m gray">Nothing yet.</span></li>';
@@ -219,13 +246,14 @@ function pEntry(e) {
       ${record([['No.', esc(e.no)], ['Type', esc(kind(e))], ['Year', esc(e.year)], ['Borrowed', esc(e.borrowed)], ['Read', e.link ? ext(e.link) : '']])}
     </section>
     <section class="m">
+      ${IMAGES[e.no] ? `<figure class="ref"><img src="${(PATH ? '/' : '') + esc(IMAGES[e.no].file)}" alt="${esc(e.title)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption class="gray">Image: ${esc(IMAGES[e.no].credit || e.author || 'research archive')}</figcaption></figure>` : ''}
       <h1><span class="hl">${esc(e.title)}</span>${mark}</h1>
       ${e.author ? `<p class="gray">${esc(e.author)}</p>` : ''}
       ${body ? `<p class="note gap">${body}</p>` : ''}
       <p class="gap">${e.concepts.map(c => `<a href="${href('library/terms/' + slug(c))}">${esc(c)}<sup>${L.by.get(c).length}</sup></a>`).join('<span class="c">, </span>')}</p>
     </section>
     <section class="n">${margin(fn)}${near.length ? `<p class="gray${fn.length ? ' gap' : ''}">Shares concepts with</p><ol class="kin">${near.map(([o, cs]) =>
-      `<li><a href="${href(o.no)}">${sup(o.no)}${esc(o.title)}</a><span class="gray">, ${esc(cs.join(', '))}</span></li>`).join('')}</ol>` : ''}</section>
+      `<li${openable(o) ? ' class="open"' : ''}><a href="${href(o.no)}">${sup(o.no)}${esc(o.title)}</a><span class="gray">, ${esc(cs.join(', '))}</span></li>`).join('')}</ol>` : ''}</section>
   </main>`;
   document.title = e.title + ' — ' + SITE.name;
   railOn(new Set(near.map(([o]) => o.no)), e.no);
@@ -234,7 +262,7 @@ function pEntry(e) {
 // the darkroom: film photographs on black, one frame at a time
 function pDark() {
   page('darkroom');
-  let i = 0;
+  let i = DOOR ?? 0; DOOR = null;
   const frame = () => { const f = FRAMES[i]; return `<figure class="frame"><img src="${esc(f.file)}" alt="${esc(f.caption || '')}"></figure>
     <p class="gray">${sup(f.no)}${esc(f.date || '')}${f.caption ? ', ' + esc(f.caption) : ''}</p>
     <p class="gray">${i + 1} of ${FRAMES.length}, <a class="u" href="#" data-step="-1">previous</a>, <a class="u" href="#" data-step="1">next</a></p>`; };
@@ -248,7 +276,16 @@ function pDark() {
     i = (i + +a.dataset.step + FRAMES.length) % FRAMES.length; dk.innerHTML = frame(); });
 }
 
-function pHome() { page(''); app.innerHTML = `<main class="home"><a href="${href('about')}">${esc(SITE.name)}</a></main>`; document.title = SITE.name; }
+/* THE ENTRANCE: a doorway on the white page and, through it, a sliver of one Darkroom frame,
+   a different one each visit. Stepping through opens that frame in the Darkroom. */
+let DOOR = null;
+function pHome() {
+  page('home');
+  const i = Math.floor(Math.random() * FRAMES.length), f = FRAMES[i];
+  app.innerHTML = `<main class="home"><a class="door" href="${href('darkroom')}" aria-label="Enter">${f ? `<img src="${(PATH ? '/' : '') + esc(f.file)}" alt="">` : ''}</a></main>`;
+  app.querySelector('.door').addEventListener('click', () => { DOOR = i; });
+  document.title = SITE.name;
+}
 // about holds the bio; Contact beneath it opens a small form in place
 function pAbout() {
   page('about');
@@ -286,11 +323,11 @@ function pAbout() {
 // the old contact address opens About
 function pContact() { pAbout(); }
 function pProjects() {
-  page('projects');
-  app.innerHTML = header('projects') + `<main class="g">${PROJECTS.map((p, i) =>
+  page('workroom');
+  app.innerHTML = header('workroom') + `<main class="g">${PROJECTS.map((p, i) =>
     `<section class="l">${record([['No.', String(i + 1).padStart(2, '0')], ['Type', esc(p.kind)], ['Date', esc(p.date)]])}</section>
      <section class="m item"><h1>${esc(p.title)}</h1>${p.text ? `<p class="gray">${notes(p.text, p.fn = [])}</p>` : ''}</section><section class="n">${margin(p.fn || [])}</section>`).join('')}</main>`;
-  document.title = 'Projects — ' + SITE.name;
+  document.title = 'Workroom — ' + SITE.name;
 }
 
 function count(r) {
@@ -311,7 +348,7 @@ function route(r, L) {
   {
     if (r === 'about') return pAbout();
     if (r === 'contact') return pContact();
-    if (r === 'projects') return pProjects();
+    if (r === 'workroom' || r === 'projects') return pProjects();
     if (r === 'darkroom') return pDark();
     if (/^\d\.\d{3}$/.test(r)) { const e = L.items.find(x => x.no === r); return e ? pEntry(e) : pRoom(''); }
     if (r === 'library' || r.startsWith('library/')) { const m = r.match(/^library\/terms\/(.+)$/); return pRoom(m ? L.concepts.find(c => slug(c) === m[1]) || '' : ''); }
