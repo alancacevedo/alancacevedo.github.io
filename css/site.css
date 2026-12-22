@@ -130,3 +130,14 @@ sup.fn{color:var(--k);margin-left:.1em}
 .room.drift .concepts{--lf:1em}
 .room.drift .concepts a{position:relative}
 @media (max-width:760px){.room.drift{padding:72px 20px 72px}.room.drift .concepts{line-height:2.8;--lf:.55em}}
+
+/* previews: a page from a text, on its own page and, when pointing at it in the list, at the right edge */
+.pv{margin:22px 0 26px}
+.pv img{display:block;max-width:min(100%,560px);max-height:70vh;width:auto;height:auto}
+.peek{display:none}
+@media (hover:hover) and (min-width:1180px){
+  .peek{display:block;position:fixed;top:112px;right:var(--m);width:min(28vw,400px);margin:0;pointer-events:none;opacity:0}
+  .peek.on{opacity:1}
+  .peek img{display:block;width:100%;height:auto;max-height:calc(100vh - 160px);object-fit:contain;object-position:top right}
+}
+@media (max-width:760px){.pv img{max-height:56vh}}
