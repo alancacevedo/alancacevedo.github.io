@@ -41,29 +41,7 @@ const HIDE_TYPES = ['practice', 'artist'];
 /* IMAGES: a reference image for an entry, by its number. Put the file in images/ and add a line:
    '0.218': {file: 'images/261222_0.218.jpg', credit: 'ArchEyes'}   (credit is who made or published the image)
    An entry with an image or a link can be opened: it reads black in the catalogue; the rest stay gray. */
-const IMAGES = {
-  '0.066': {file: 'images/261222_0.066.jpg'},
-  '0.067': {file: 'images/261222_0.067.jpg'},
-  '0.068': {file: 'images/261222_0.068.jpg'},
-  '0.195': {file: 'images/261222_0.195.jpg'},
-  '0.197': {file: 'images/261222_0.197.jpg'},
-  '0.203': {file: 'images/261222_0.203.jpg'},
-  '0.216': {file: 'images/261222_0.216.jpg', credit: 'Ottavio Bertotti Scamozzi, section, 1776'},
-  '0.217': {file: 'images/261222_0.217.jpg'},
-  '0.218': {file: 'images/261222_0.218.jpg', credit: 'ArchEyes'},
-  '0.219': {file: 'images/261222_0.219.jpg'},
-  '0.220': {file: 'images/261222_0.220.jpg'},
-  '0.221': {file: 'images/261222_0.221.jpg', credit: 'Metalocus'},
-  '0.222': {file: 'images/261222_0.222.jpg'},
-  '0.225': {file: 'images/261222_0.225.jpg', credit: 'Brandlhuber+ Emde, Schneider'},
-  '0.227': {file: 'images/261222_0.227.jpg'},
-  '0.228': {file: 'images/261222_0.228.jpg', credit: 'Wikimedia Commons'},
-  '0.230': {file: 'images/261222_0.230.jpg', credit: 'Wikimedia Commons'},
-  '0.232': {file: 'images/261222_0.232.jpg'},
-  '0.233': {file: 'images/261222_0.233.jpg'},
-  '0.254': {file: 'images/261222_0.254.jpg'},
-  '0.293': {file: 'images/261222_0.293.jpg'}
-};
+const IMAGES = {};
 const openable = e => !!(e.link || IMAGES[e.no]);
 // terms that are not concepts. Places are left out; forms of writing are shown with the type instead.
 const PLACES = ['america', 'japan', 'mexico', 'brazil'];
