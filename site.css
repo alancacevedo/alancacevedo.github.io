@@ -1,0 +1,132 @@
+/*
+IDEA    a reading room. The concepts are the way in; the texts are what you find.
+TYPE    Instrument Sans, one weight. Two sizes: 16 for everything, 28 for the one title on an entry.
+        Small raised numbers count things. Italic for the titles of books, films and periodicals;
+        quotation marks for texts.
+MARKS   one + at the top left opens the rooms. A slim black bar marks a chosen concept.
+        No lines, no boxes, no capitals.
+COLOUR  white, black, two grays.
+*/
+/* Instrument Sans (SIL Open Font License), served by jsDelivr from the Fontsource package */
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/files/instrument-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/files/instrument-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Instrument Sans";font-style:italic;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/files/instrument-sans-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Sans";font-style:italic;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/files/instrument-sans-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:light;--bg:#fff;--k:#111;--g:#6b6b6b;--g3:#767676;--g2:#cfcfcf;--m:clamp(20px,3vw,40px);--left:120px;--small:.62em}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--k);font:400 16px/1.62 "Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,p,figure,dl,dd{font:inherit;margin:0}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--g)}
+:focus-visible{outline:1px solid var(--k);outline-offset:3px}
+::selection{background:var(--k);color:var(--bg)}
+ul,ol{list-style:none;margin:0;padding:0}
+sup{font-size:var(--small);line-height:0;vertical-align:.62em;margin-left:.1em;color:var(--g3);font-feature-settings:"tnum";letter-spacing:.02em}
+.gray{color:var(--g)}
+.nw{white-space:nowrap}
+.gap{margin-top:1.6em}
+.c{color:var(--g2)}
+.u{border-bottom:1px solid var(--g2)}.u:hover{border-bottom-color:var(--k);color:var(--k)}
+.ext{border-bottom:1px solid var(--g2)}.ext:hover{border-bottom-color:var(--k);color:var(--k)}
+
+/* the +: the only mark at the top of every page; it opens the rooms */
+.top{position:fixed;top:24px;left:36px;right:var(--m);z-index:3;display:flex;align-items:center;column-gap:20px}
+.plus{font-family:inherit;font-weight:300;font-size:30px;line-height:44px;color:var(--k);background:none;border:0;padding:0;width:44px;height:44px;cursor:pointer}
+.top nav:not([hidden]){display:flex;flex-wrap:wrap;column-gap:24px;background:var(--bg)}
+.top nav a{color:var(--g)}
+.top nav a:hover,.top nav a[aria-current]{color:var(--k)}
+
+/* one column for every page, clear of the + */
+.pg{max-width:calc(var(--left) + 880px);padding:112px var(--m) 140px var(--left)}
+
+/* the entrance: one doorway; through it, a sliver of the concepts */
+.home{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:var(--m)}
+.door{display:block;position:relative;width:clamp(64px,7vw,104px);aspect-ratio:1/2.3;overflow:hidden;box-shadow:inset 0 0 0 1px var(--k);transition:width .6s ease}
+.door .through{position:absolute;top:-6px;left:-110px;width:320px;font-size:12px;line-height:1.5;color:var(--k);opacity:.9;pointer-events:none}
+.door:hover,.door:focus-visible{width:clamp(96px,11vw,160px)}
+@media (prefers-reduced-motion:reduce){.door{transition:none}}
+
+/* the reading room */
+.concepts a{white-space:nowrap;transition:color .15s}
+.concepts a.sel span{background:linear-gradient(var(--k),var(--k)) 0 58%/100% 1.08em no-repeat;color:var(--bg);padding:0 .14em}
+.concepts a.sel sup{color:var(--k)}
+.concepts.lit a{color:var(--g2)}
+.concepts.lit a sup{color:var(--g2)}
+.concepts.lit a.near,.concepts.lit a.sel,.concepts.lit a.pt{color:var(--k)}
+.concepts.lit a.near sup{color:var(--g3)}
+.concepts.lit a.sel sup{color:var(--k)}
+@media (prefers-reduced-motion:reduce){.concepts a{transition:none}}
+.tools{margin-top:44px;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:24px}
+.find{width:14em;font:inherit;color:var(--k);background:none;border:0;border-bottom:1px solid var(--g2);padding:.15em 0;border-radius:0;outline:none;-webkit-appearance:none}
+.find:focus{border-bottom-color:var(--k)}
+.find::placeholder{color:var(--g)}
+.find::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.table{margin-bottom:40px;max-width:44em}
+.rows{margin-top:24px;line-height:1.55}
+.rows li.sh{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:12px;color:var(--g);margin-top:1.55em}
+.rows li.sh:first-child{margin-top:0}
+.rows li a,.kin li a{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:12px}
+.rows .num,.kin .num{color:var(--g3);font-variant-numeric:tabular-nums}
+.rows li a:hover .t,.kin li a:hover .t{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.rows li a:hover,.kin li a:hover{color:var(--k)}
+
+/* one text */
+.entry h1{font-size:28px;line-height:1.22;letter-spacing:-.01em;font-weight:400;margin-top:8px;max-width:24em}
+.back a{color:var(--g)}.back a::before{content:"← "}.back a:hover{color:var(--k)}
+.record div{display:grid;grid-template-columns:5.5rem minmax(0,1fr);column-gap:.6em}
+.record dt{color:var(--g)}
+.note{font-style:italic;max-width:34em}
+.kin{line-height:1.55}
+
+/* workroom and about keep their three-part grid, clear of the + */
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--m);padding:112px var(--m) 140px var(--left);row-gap:48px;align-items:start}
+.l{grid-column:1}.m{grid-column:2}.n{grid-column:3}
+.h{color:var(--g);margin-bottom:.6em}
+.item h1{font-weight:400}
+
+/* contact form */
+.write label{display:block;color:var(--g);margin-bottom:1.2em}
+.write input,.write textarea{display:block;width:100%;font:inherit;color:var(--k);background:none;border:0;border-bottom:1px solid var(--g2);padding:.3em 0;border-radius:0;outline:none;resize:vertical}
+.write input:focus,.write textarea:focus{border-bottom-color:var(--k)}
+.write button{font:inherit;color:var(--k);background:none;border:0;padding:0;cursor:pointer;border-bottom:1px solid var(--k)}
+.write button:disabled{color:var(--g);border-color:var(--g2)}
+.write .note{color:var(--g);margin-left:1.2em;font-style:normal}
+.write .trap{display:none}
+.reach .open{font:inherit;color:var(--k);background:none;border:0;padding:0;cursor:pointer;border-bottom:1px solid var(--g2)}
+.reach .open:hover,.reach .open[aria-expanded="true"]{border-bottom-color:var(--k)}
+.m > .write{max-width:24em;margin-top:1.2em}
+
+/* footnotes */
+sup.fn{color:var(--k);margin-left:.1em}
+.fns{margin-top:1em;font-style:italic}
+.fns li + li{margin-top:.5em}
+.fns sup.fn{margin:0 .35em 0 0;font-style:normal}
+
+/* phone: its own composition, the concepts as one block under the + */
+@media (max-width:760px){
+  :root{--left:20px}
+  body{font-size:15px}
+  .top{top:8px;left:8px}
+  .pg,.g{padding:64px 20px 96px}
+  .g{grid-template-columns:minmax(0,1fr);row-gap:24px}
+  .l,.m,.n{grid-column:1}
+  .entry h1{font-size:24px}
+  .rows li a,.kin li a,.rows li.sh{grid-template-columns:48px minmax(0,1fr)}
+  .find{width:100%}
+}
+
+/* the concepts across the whole page: same size, the white space shared out between them */
+.room.spread{max-width:none;min-height:100vh;min-height:100dvh;padding:112px var(--m) 72px var(--left);display:flex}
+.room.spread .concepts{flex:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-content:space-between;column-gap:28px;row-gap:18px}
+.room.spread .concepts .c{display:none}
+.room.spread .concepts::after{content:"";flex:1 0 auto}
+@media (max-width:760px){.room.spread{padding:72px 20px 56px}.room.spread .concepts{column-gap:18px;row-gap:22px}}
+/* spaced by relation: the same size, the space between words carries how related they are */
+.room.drift{max-width:none;padding:112px var(--m) 96px var(--left)}
+.room.drift .concepts{line-height:2.9;max-width:1240px}
+.room.drift .concepts .c{display:none}
+.room.drift .concepts .gp{display:inline-block}
+.room.drift .concepts{--lf:1em}
+.room.drift .concepts a{position:relative}
+@media (max-width:760px){.room.drift{padding:72px 20px 72px}.room.drift .concepts{line-height:2.8;--lf:.55em}}
