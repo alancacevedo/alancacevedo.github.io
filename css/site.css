@@ -1,162 +1,132 @@
 /*
-VOICE   empty, withheld; nothing that does not need to be there
-IDEA    one grid for every tab: the record on the left (gray, stacked), the matter in the middle,
-        what it touches on the right
-TYPE    Helvetica Neue, one size. Titles in bold at the same size. Small raised numbers count things.
-        Times only for notes.
-MARKS   a black bar marks where you are (the tab, the chosen concept, the entry's title).
-        No lines, no boxes.
-COLOUR  white, black, two grays; one blue for what leaves the room. The Darkroom is the same, inverted.
+IDEA    a reading room. The concepts are the way in; the texts are what you find.
+TYPE    Instrument Sans, one weight. Two sizes: 16 for everything, 28 for the one title on an entry.
+        Small raised numbers count things. Italic for the titles of books, films and periodicals;
+        quotation marks for texts.
+MARKS   one + at the top left opens the rooms. A slim black bar marks a chosen concept.
+        No lines, no boxes, no capitals.
+COLOUR  white, black, two grays.
 */
-:root{color-scheme:light;--bg:#fff;--k:#111;--g:#8f8f8f;--g2:#cfcfcf;--blue:#1f2bff;--m:clamp(20px,3vw,40px);--top:24px;--small:10px;--rail:44px;--side:9.5rem}
+/* Instrument Sans (SIL Open Font License), served by jsDelivr from the Fontsource package */
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/files/instrument-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/files/instrument-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Instrument Sans";font-style:italic;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/files/instrument-sans-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Sans";font-style:italic;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/files/instrument-sans-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:light;--bg:#fff;--k:#111;--g:#6b6b6b;--g3:#767676;--g2:#cfcfcf;--m:clamp(20px,3vw,40px);--left:120px;--small:.62em}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--k);font:400 16px/1.45 "Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;-webkit-font-smoothing:antialiased}
-h1,p,figure{font:inherit;margin:0}
-h1{font-weight:700}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--k);font:400 16px/1.62 "Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,p,figure,dl,dd{font:inherit;margin:0}
 a{color:inherit;text-decoration:none}
 a:hover{color:var(--g)}
 :focus-visible{outline:1px solid var(--k);outline-offset:3px}
 ::selection{background:var(--k);color:var(--bg)}
 ul,ol{list-style:none;margin:0;padding:0}
-sup{font-size:var(--small);line-height:0;vertical-align:.6em;margin-left:.12em;color:var(--g);font-weight:400;font-feature-settings:"tnum";letter-spacing:.02em}
-sup.no{margin:0 .4em 0 0}
+sup{font-size:var(--small);line-height:0;vertical-align:.62em;margin-left:.1em;color:var(--g3);font-feature-settings:"tnum";letter-spacing:.02em}
 .gray{color:var(--g)}
-.gap{margin-top:1.45em}
+.nw{white-space:nowrap}
+.gap{margin-top:1.6em}
 .c{color:var(--g2)}
 .u{border-bottom:1px solid var(--g2)}.u:hover{border-bottom-color:var(--k);color:var(--k)}
-.ext{color:var(--blue)}.ext:hover{color:var(--k)}
-/* the black bar: where you are */
-.hl,.concepts a.sel span{background:var(--k);color:var(--bg);padding:0 .18em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ext{border-bottom:1px solid var(--g2)}.ext:hover{border-bottom-color:var(--k);color:var(--k)}
 
-/* the grid, shared by every tab */
-.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--m);padding:0 calc(var(--m) + var(--rail)) 0 calc(var(--m) + var(--side))}
-.g .g{padding:0}
-.l{grid-column:1}
-.m{grid-column:2}
-.n{grid-column:3}
-.mn{grid-column:2 / span 2}
-main.g{padding-top:24px;padding-bottom:120px;row-gap:48px;align-items:start}
+/* the +: the only mark at the top of every page; it opens the rooms */
+.top{position:fixed;top:24px;left:36px;right:var(--m);z-index:3;display:flex;align-items:center;column-gap:20px}
+.plus{font-family:inherit;font-weight:300;font-size:30px;line-height:44px;color:var(--k);background:none;border:0;padding:0;width:44px;height:44px;cursor:pointer}
+.top nav:not([hidden]){display:flex;flex-wrap:wrap;column-gap:24px;background:var(--bg)}
+.top nav a{color:var(--g)}
+.top nav a:hover,.top nav a[aria-current]{color:var(--k)}
 
-/* the entrance: one doorway on the white page; through it, a sliver of a Darkroom frame.
-   Pointing at it, the door opens a little wider. */
+/* one column for every page, clear of the + */
+.pg{max-width:calc(var(--left) + 880px);padding:112px var(--m) 140px var(--left)}
+
+/* the entrance: one doorway; through it, a sliver of the concepts */
 .home{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:var(--m)}
-.door{display:block;width:clamp(64px,7vw,104px);aspect-ratio:1/2.3;overflow:hidden;background:#0b0b0b;transition:width .6s ease}
-.door img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:.92;transition:opacity .6s ease}
+.door{display:block;position:relative;width:clamp(64px,7vw,104px);aspect-ratio:1/2.3;overflow:hidden;box-shadow:inset 0 0 0 1px var(--k);transition:width .6s ease}
+.door .through{position:absolute;top:-6px;left:-110px;width:320px;font-size:12px;line-height:1.5;color:var(--k);opacity:.9;pointer-events:none}
 .door:hover,.door:focus-visible{width:clamp(96px,11vw,160px)}
-.door:hover img{opacity:1}
+@media (prefers-reduced-motion:reduce){.door{transition:none}}
 
-/* the rooms: a quiet list down the left edge, on every page but the entrance */
-.side{position:fixed;top:var(--top);left:var(--m);width:calc(var(--side) - 1rem);z-index:3}
-.side nav a{display:block;white-space:nowrap}
-.side nav a span{color:var(--g)}
-.side nav a:hover span{color:var(--k)}
-.side nav a[aria-current] span{color:var(--bg);background:var(--k);padding:0 .18em;margin-left:-.18em}
-.side .out{display:block;width:7px;height:16px;border:1px solid var(--g2);margin-top:1.45em}
-.side .out:hover{border-color:var(--k)}
-
-
-/* stacked records (left column) */
-.rec-v p{margin:0}
-
-/* reading room */
-.room .l ul li{padding:0}
-.find{display:block;width:100%;max-width:22em;font:inherit;color:var(--k);background:none;border:0;border-bottom:1px solid var(--g2);padding:.3em 0;border-radius:0;outline:none;-webkit-appearance:none}
+/* the reading room */
+.concepts a{white-space:nowrap;transition:color .15s}
+.concepts a.sel span{background:linear-gradient(var(--k),var(--k)) 0 58%/100% 1.08em no-repeat;color:var(--bg);padding:0 .14em}
+.concepts a.sel sup{color:var(--k)}
+.concepts.lit a{color:var(--g2)}
+.concepts.lit a sup{color:var(--g2)}
+.concepts.lit a.near,.concepts.lit a.sel,.concepts.lit a.pt{color:var(--k)}
+.concepts.lit a.near sup{color:var(--g3)}
+.concepts.lit a.sel sup{color:var(--k)}
+@media (prefers-reduced-motion:reduce){.concepts a{transition:none}}
+.tools{margin-top:44px;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:24px}
+.find{width:14em;font:inherit;color:var(--k);background:none;border:0;border-bottom:1px solid var(--g2);padding:.15em 0;border-radius:0;outline:none;-webkit-appearance:none}
 .find:focus{border-bottom-color:var(--k)}
 .find::placeholder{color:var(--g)}
 .find::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
-.state{margin-top:8px}
-.concepts a{transition:color .15s}
-.concepts.lit a{color:var(--g2)}
-.concepts.lit a sup{color:var(--g2)}
-.concepts.lit a.near{color:var(--k)}
-.concepts.lit a.near sup{color:var(--g)}
-.concepts.lit a.sel sup{color:var(--k)}
-.rows{grid-column:1 / -1}
-.rows li > a.g{padding:0;row-gap:0;display:grid}
-.rows li > a.g:hover .t{background:var(--k);color:var(--bg)}
-.rows li{padding:2px 0}
-.rec{display:grid;grid-template-columns:4.2rem 3.6rem minmax(0,1fr);column-gap:.6rem;color:var(--g)}
-.rec span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rows .t{-webkit-box-decoration-break:clone;box-decoration-break:clone;color:var(--g)}
-/* what can be opened (a link to read, an image to see) reads black; the rest stays gray */
-.rows li.open .t{color:var(--k)}
-.rows li > a.g:hover .t{color:var(--bg)}
+.table{margin-bottom:40px;max-width:44em}
+.rows{margin-top:24px;line-height:1.55}
+.rows li.sh{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:12px;color:var(--g);margin-top:1.55em}
+.rows li.sh:first-child{margin-top:0}
+.rows li a,.kin li a{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:12px}
+.rows .num,.kin .num{color:var(--g3);font-variant-numeric:tabular-nums}
+.rows li a:hover .t,.kin li a:hover .t{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.rows li a:hover,.kin li a:hover{color:var(--k)}
 
-/* one entry */
-.ref{margin:0 0 1.45em}
-.ref img{display:block;max-width:100%;max-height:62vh;height:auto}
-.ref figcaption{font-size:var(--small);letter-spacing:.02em;margin-top:6px}
-.entry .note{font-family:"Times New Roman",Times,serif;font-size:19px;line-height:1.3;max-width:24em}
-.entry .m a:hover{color:var(--g)}
-.kin li{margin-top:6px}
-.kin li > a{color:var(--g)}.kin li.open > a{color:var(--k)}
-.kin a:hover{color:var(--g)}
+/* one text */
+.entry h1{font-size:28px;line-height:1.22;letter-spacing:-.01em;font-weight:400;margin-top:8px;max-width:24em}
+.back a{color:var(--g)}.back a::before{content:"← "}.back a:hover{color:var(--k)}
+.record div{display:grid;grid-template-columns:5.5rem minmax(0,1fr);column-gap:.6em}
+.record dt{color:var(--g)}
+.note{font-style:italic;max-width:34em}
+.kin{line-height:1.55}
 
-/* projects */
-.item h1 + p{margin-top:0}
-
-/* the rail: every catalogue number down the right edge, like a spine */
-.rail{position:fixed;top:0;right:0;bottom:0;width:44px;overflow-y:auto;scrollbar-width:none;padding:4px 10px 40px 0;text-align:right;font-size:var(--small);line-height:12px;font-feature-settings:"tnum";letter-spacing:.02em;z-index:2;background:var(--bg)}
-.rail::-webkit-scrollbar{display:none}
-.rail a{display:block;color:var(--g)}
-.rail.lit a{color:var(--g2)}
-.rail.lit a.on{color:var(--k)}
-.rail a.here{color:var(--bg)!important;background:var(--k)}
-.rail a:hover{color:var(--blue)!important}
-
-/* the darkroom: everything inverted */
-html:has(body.dark){background:#0b0b0b}
-body.dark{--bg:#0b0b0b;--k:#f2f2f2;--g:#7d7d7d;--g2:#3a3a3a;color-scheme:dark}
-.frame img{display:block;max-width:100%;max-height:calc(100vh - 160px);height:auto}
-.dk .frame + p{margin-top:10px}
+/* workroom and about keep their three-part grid, clear of the + */
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--m);padding:112px var(--m) 140px var(--left);row-gap:48px;align-items:start}
+.l{grid-column:1}.m{grid-column:2}.n{grid-column:3}
+.h{color:var(--g);margin-bottom:.6em}
+.item h1{font-weight:400}
 
 /* contact form */
-.write label{display:block;color:var(--g);margin-bottom:1.4em}
-.write input,.write textarea{display:block;width:100%;font:inherit;color:var(--k);background:none;border:0;border-bottom:1px solid var(--g2);padding:.35em 0;border-radius:0;outline:none;resize:vertical}
+.write label{display:block;color:var(--g);margin-bottom:1.2em}
+.write input,.write textarea{display:block;width:100%;font:inherit;color:var(--k);background:none;border:0;border-bottom:1px solid var(--g2);padding:.3em 0;border-radius:0;outline:none;resize:vertical}
 .write input:focus,.write textarea:focus{border-bottom-color:var(--k)}
 .write button{font:inherit;color:var(--k);background:none;border:0;padding:0;cursor:pointer;border-bottom:1px solid var(--k)}
 .write button:disabled{color:var(--g);border-color:var(--g2)}
-.write .note{color:var(--g);margin-left:1.2em}
+.write .note{color:var(--g);margin-left:1.2em;font-style:normal}
 .write .trap{display:none}
-
-/* phone: one column, the record first */
-@media (max-width:760px){
-  :root{--side:0px}
-  .g{grid-template-columns:minmax(0,1fr);row-gap:20px}
-  .side{position:static;width:auto;padding:16px var(--m) 0}
-  .side nav{display:flex;flex-wrap:wrap;column-gap:.8em}
-  .side .out{display:none}
-  .l,.m,.n,.mn,.rows{grid-column:1}
-  main.g{row-gap:28px}
-  .rows li > a.g{row-gap:0}
-  .rail{display:none}
-  :root{--rail:0px}
-}
-
-/* records: labelled slots, the way the boxes read, without the lines */
-.record{margin:0}
-.record div{display:grid;grid-template-columns:5.2rem minmax(0,1fr);column-gap:.6em;align-items:baseline}
-.record dt{font-size:var(--small);letter-spacing:.04em;color:var(--g);text-transform:uppercase}
-.record dd{margin:0;color:var(--k)}
-.record div + div{margin-top:2px}
-.rows-h{font-size:var(--small);letter-spacing:.04em;text-transform:uppercase;color:var(--g);padding-bottom:6px!important}
-.rows-h > .g{padding:0;row-gap:0}
-.rows-h .rec{color:var(--g)}
-.back{margin-bottom:1.45em}
-.back a{color:var(--g)}.back a::before{content:"← "}.back a:hover{color:var(--k)}
-
-/* footnotes: a small black number in the text, the note in the margin, in Times */
-sup.fn{color:var(--k);margin-left:.1em}
-.fns{font-family:"Times New Roman",Times,serif;font-size:17px;line-height:1.3}
-.fns li + li{margin-top:.5em}
-.fns sup.fn{margin:0 .35em 0 0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
-
-/* section labels (About, Contact): the record label, on its own */
-.h{font-size:var(--small);letter-spacing:.04em;text-transform:uppercase;color:var(--g);margin-bottom:.9em}
-/* contact: a small link under the bio that opens a small form in place */
 .reach .open{font:inherit;color:var(--k);background:none;border:0;padding:0;cursor:pointer;border-bottom:1px solid var(--g2)}
 .reach .open:hover,.reach .open[aria-expanded="true"]{border-bottom-color:var(--k)}
-.m > .write{font-size:13px;max-width:24em;margin-top:1.2em}
-.m > .write label{margin-bottom:1em}
-.m > .write input,.m > .write textarea{padding:.2em 0}
+.m > .write{max-width:24em;margin-top:1.2em}
+
+/* footnotes */
+sup.fn{color:var(--k);margin-left:.1em}
+.fns{margin-top:1em;font-style:italic}
+.fns li + li{margin-top:.5em}
+.fns sup.fn{margin:0 .35em 0 0;font-style:normal}
+
+/* phone: its own composition, the concepts as one block under the + */
+@media (max-width:760px){
+  :root{--left:20px}
+  body{font-size:15px}
+  .top{top:8px;left:8px}
+  .pg,.g{padding:64px 20px 96px}
+  .g{grid-template-columns:minmax(0,1fr);row-gap:24px}
+  .l,.m,.n{grid-column:1}
+  .entry h1{font-size:24px}
+  .rows li a,.kin li a,.rows li.sh{grid-template-columns:48px minmax(0,1fr)}
+  .find{width:100%}
+}
+
+/* the concepts across the whole page: same size, the white space shared out between them */
+.room.spread{max-width:none;min-height:100vh;min-height:100dvh;padding:112px var(--m) 72px var(--left);display:flex}
+.room.spread .concepts{flex:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-content:space-between;column-gap:28px;row-gap:18px}
+.room.spread .concepts .c{display:none}
+.room.spread .concepts::after{content:"";flex:1 0 auto}
+@media (max-width:760px){.room.spread{padding:72px 20px 56px}.room.spread .concepts{column-gap:18px;row-gap:22px}}
+/* spaced by relation: the same size, the space between words carries how related they are */
+.room.drift{max-width:none;padding:112px var(--m) 96px var(--left)}
+.room.drift .concepts{line-height:2.9;max-width:1240px}
+.room.drift .concepts .c{display:none}
+.room.drift .concepts .gp{display:inline-block}
+.room.drift .concepts{--lf:1em}
+.room.drift .concepts a{position:relative}
+@media (max-width:760px){.room.drift{padding:72px 20px 72px}.room.drift .concepts{line-height:2.8;--lf:.55em}}
